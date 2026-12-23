@@ -128,54 +128,54 @@
 
 ## 用到的课程（按课、讲排）
 
-原文在本机 `D:/korey_seo/scratch_offload/cxl_1209/courses/<课程目录>/<讲号>_*.transcript.txt`（视频逐字稿）或 `.page.txt`（只有页面）。课程原文是付费内容，只放本机，不进本仓库。
+原文在本机 `D:/korey_seo/scratch_offload/cxl_1209/courses/<课程目录>/<讲号>_*.transcript.txt`（视频逐字稿）或 `.page.txt`（只有页面）。课程原文是 CXL 付费内容，不放进本仓库；有 CXL 账号的可以点下表链接看原课。
 
-| 课程目录 | 讲 | 用在哪些小步 |
-|---|---|---|
-| advanced-experimentation-masterclass | 05 | 6·C13 |
-| align-sales-marketing-and-leadership-b2b | 02 | 6·C12 |
-| b2b-demand-generation-fix-your-b2b-playbook | 03 | 4·F05 |
-| b2b-experimentation-overlooked-growth-lever | 01 | 6·C12、6·C13 |
-| b2b-gtm-strategy-get-10m-arr | 03 | 2·H3、2·H6、3·F01 |
-| b2b-gtm-strategy-get-10m-arr | 07 | 4·F04、4·F07、7·F12 |
-| borrowed-attention-winning-pipeline-zero-click-environment | 01 | 3·F02、6·C12 |
-| bottom-funnel-seo-strategies-win-tough-niches | 04 | 4·F05a |
-| brand-strategy | 04 | 6·C12、6·C13 |
-| build-mental-availability-brands-and-zero-click-behaviour | 07 | 1·N00b |
-| build-optimized-b2b-content-funnels-ai | 06 | 2·H1 |
-| buyer-research-and-cro-tactics-work-ai-search | 01 | 1·N00b、2·H2 |
-| capture-demand-identifying-content-gaps-ai | 01 | 2·H2 |
-| cro-agency-masterclass | 11 | 6·C12 |
-| cro-agency-masterclass | 17 | 4·F07 |
-| cro-and-experimentation | 04 | 4·F05、4·F07a |
-| experimentation-led-gtm | 03 | 6·C13 |
-| fix-abm-measurement-funnel-attribution-and-outcome-modeling | 02 | 6·C12 |
-| growth-strategy | 11 | 1·N01、2·H1、2·H2 |
-| growth-strategy | 12 | 1·N01 |
-| growth-strategy | 24 | 1·N00、1·N01、2·H1、3·F01、3·F02、3·F03、7·F08、7·F08a |
-| growth-strategy | 25 | 3·F03、7·F08a |
-| growth-strategy | 26 | 3·F03、4·F05、4·F07、6·C12、6·C13 |
-| growth-strategy | 27 | 4·F04、4·F05、4·F06、4·F07、7·F08、7·F08a、7·F12 |
-| growth-strategy | 28 | 4·F05、5·F09、6·C04、6·C11、6·C12、6·C13 |
-| growth-strategy | 29 | 4·F04、4·F05、4·F07、5·F09、6·C11、6·C12、6·C13、7·F08 |
-| growth-strategy | 30 | 7·F08a |
-| growth-strategy | 48 | 4·F05、4·F07a |
-| landing-page-optimization | 05 | 1·N01 |
-| plan-validate-and-scale-your-ppc-campaigns | 03 | 4·F05 |
-| plan-validate-and-scale-your-ppc-campaigns | 08 | 2·H7 |
-| plan-validate-and-scale-your-ppc-campaigns | 16 | 4·F04、6·C11 |
-| sales-copywriting-product-messaging | 02 | 2·H4 |
-| sales-copywriting-product-messaging | 04 | 1·N00 |
-| strategic-analytics-framework-ga4 | 03 | 6·C12 |
-| strategic-research-experimentation | 10 | 6·C04 |
-| unique-positioning-agencies | 05 | 1·N01 |
-| unique-positioning-agencies | 07 | 1·N01 |
-| unique-positioning-agencies | 14 | 1·N00b |
-| unique-positioning-agencies | 15 | 1·N00b |
-| unique-positioning-agencies | 16 | 1·N00b |
-| unique-positioning-agencies | 18 | 1·N00b |
-| using-ai-audience-research-and-social-listening | 01 | 2·H2、2·H4 |
-| validate-scale-your-linkedin-ads | 08 | 4·F05 |
+| 课程目录 | 讲 | 这一讲（CXL 页面，要 CXL 账号） | 用在哪些小步 |
+|---|---|---|---|
+| advanced-experimentation-masterclass | 05 | [Documentation and Communication](https://app.cxl.com/overview/documentation-and-communication/learn) | 6·C13 |
+| align-sales-marketing-and-leadership-b2b | 02 | [Why alignment matters](https://app.cxl.com/session/why-alignment-matters/learn) | 6·C12 |
+| b2b-demand-generation-fix-your-b2b-playbook | 03 | [Targeting Research on LinkedIn](https://app.cxl.com/overview/targeting-research-linkedin/learn) | 4·F05 |
+| b2b-experimentation-overlooked-growth-lever | 01 | [B2B Experimentation - The overlooked growth lever](https://app.cxl.com/module/b2b-experimentation-overlooked-growth-lever/learn) | 6·C12、6·C13 |
+| b2b-gtm-strategy-get-10m-arr | 03 | [Channel discovery with the ICP Hangout Hero](https://app.cxl.com/session/channel-discovery-icp-hangout-hero/learn) | 2·H3、2·H6、3·F01 |
+| b2b-gtm-strategy-get-10m-arr | 07 | [Marketing portfolio review cycle](https://app.cxl.com/session/marketing-portfolio-review-cycle/learn) | 4·F04、4·F07、7·F12 |
+| borrowed-attention-winning-pipeline-zero-click-environment | 01 | [Borrowed attention: Winning pipeline in a zero-click environment](https://app.cxl.com/module/borrowed-attention-winning-pipeline-zero-click-environment/learn) | 3·F02、6·C12 |
+| bottom-funnel-seo-strategies-win-tough-niches | 04 | [How to win in your niche](https://app.cxl.com/overview/how-win-your-niche/learn) | 4·F05a |
+| brand-strategy | 04 | [Creating a brand plan](https://app.cxl.com/overview/creating-brand-plan/learn) | 6·C12、6·C13 |
+| build-mental-availability-brands-and-zero-click-behaviour | 07 | [Use triggers to end up in your ICP’s shortlist](https://app.cxl.com/overview/use-triggers-end-your-icps-shortlist/learn) | 1·N00b |
+| build-optimized-b2b-content-funnels-ai | 06 | [Design thought leadership and AI-only audience insights](https://app.cxl.com/session/design-thought-leadership-and-ai-only-audience-insights/learn) | 2·H1 |
+| buyer-research-and-cro-tactics-work-ai-search | 01 | [Buyer research and CRO tactics that work with AI search](https://app.cxl.com/module/buyer-research-and-cro-tactics-work-ai-search/learn) | 1·N00b、2·H2 |
+| capture-demand-identifying-content-gaps-ai | 01 | [Capture demand by identifying content gaps with AI](https://app.cxl.com/module/capture-demand-identifying-content-gaps-ai/learn) | 2·H2 |
+| cro-agency-masterclass | 11 | [Working with low volume clients](https://app.cxl.com/session/working-low-volume-clients/learn) | 6·C12 |
+| cro-agency-masterclass | 17 | [Strategy, mission, and leadership](https://app.cxl.com/session/strategy-mission-and-leadership/learn) | 4·F07 |
+| cro-and-experimentation | 04 | [Managing ideas](https://app.cxl.com/session/managing-ideas/learn) | 4·F05、4·F07a |
+| experimentation-led-gtm | 03 | [Minimum Viable Sprint (MVS) Framework](https://app.cxl.com/session/minimum-viable-sprint-mvs-framework/learn) | 6·C13 |
+| fix-abm-measurement-funnel-attribution-and-outcome-modeling | 02 | [Why ABM measurement breaks and what to fix first](https://app.cxl.com/session/why-abm-measurement-breaks-and-what-fix-first/learn) | 6·C12 |
+| growth-strategy | 11 | [Get Real Customer Insights From Product-Market Fit Interviews](https://app.cxl.com/session/get-real-customer-insights-product-market-fit-interviews/learn) | 1·N01、2·H1、2·H2 |
+| growth-strategy | 12 | [Finding Message-Market Fit](https://app.cxl.com/session/finding-message-market-fit/learn) | 1·N01 |
+| growth-strategy | 24 | [Identifying potential channels](https://app.cxl.com/session/identifying-potential-channels/learn) | 1·N00、1·N01、2·H1、3·F01、3·F02、3·F03、7·F08、7·F08a |
+| growth-strategy | 25 | [Types of acquisition loops](https://app.cxl.com/session/types-acquisition-loops/learn) | 3·F03、7·F08a |
+| growth-strategy | 26 | [Brand vs growth channels](https://app.cxl.com/session/brand-vs-growth-channels/learn) | 3·F03、4·F05、4·F07、6·C12、6·C13 |
+| growth-strategy | 27 | [Prioritizing growth channels](https://app.cxl.com/session/prioritizing-growth-channels/learn) | 4·F04、4·F05、4·F06、4·F07、7·F08、7·F08a、7·F12 |
+| growth-strategy | 28 | [Testing framework for new channels](https://app.cxl.com/session/testing-framework-new-channels/learn) | 4·F05、5·F09、6·C04、6·C11、6·C12、6·C13 |
+| growth-strategy | 29 | [Test before you invest: Use the LEAP Framework](https://app.cxl.com/session/test-you-invest-use-leap-framework/learn) | 4·F04、4·F05、4·F07、5·F09、6·C11、6·C12、6·C13、7·F08 |
+| growth-strategy | 30 | [Diving deeper into referral](https://app.cxl.com/session/diving-deeper-referral/learn) | 7·F08a |
+| growth-strategy | 48 | [Building up a growth process step-by-step](https://app.cxl.com/session/building-growth-process-step-step/learn) | 4·F05、4·F07a |
+| landing-page-optimization | 05 | [Awareness Levels and Conversion Goals](https://app.cxl.com/overview/awareness-levels-and-conversion-goals/learn) | 1·N01 |
+| plan-validate-and-scale-your-ppc-campaigns | 03 | [Questions to assess paid media feasibility](https://app.cxl.com/session/questions-assess-paid-media-feasibility/learn) | 4·F05 |
+| plan-validate-and-scale-your-ppc-campaigns | 08 | [B2B Lead Gen Example](https://app.cxl.com/session/b2b-lead-gen-example/learn) | 2·H7 |
+| plan-validate-and-scale-your-ppc-campaigns | 16 | [Don't play if you're not willing to lose](https://app.cxl.com/session/dont-play-if-youre-not-willing-lose/learn) | 4·F04、6·C11 |
+| sales-copywriting-product-messaging | 02 | [Introduction to Message-Mining](https://app.cxl.com/overview/introduction-message-mining/learn) | 2·H4 |
+| sales-copywriting-product-messaging | 04 | [Crafting Effective Unique Value Propositions](https://app.cxl.com/overview/crafting-effective-unique-value-propositions/learn) | 1·N00 |
+| strategic-analytics-framework-ga4 | 03 | [Tips from other CXL instructors](https://app.cxl.com/overview/tips-other-cxl-instructors/learn) | 6·C12 |
+| strategic-research-experimentation | 10 | [Generating Test Ideas from Research Data](https://app.cxl.com/overview/generating-test-ideas-research-data/learn) | 6·C04 |
+| unique-positioning-agencies | 05 | [Exercise: What are your Jobs-to-be-Done?](https://app.cxl.com/session/exercise-what-are-your-jobs-be-done/learn) | 1·N01 |
+| unique-positioning-agencies | 07 | [Exercise: Map your Alternatives](https://app.cxl.com/session/exercise-map-your-alternatives/learn) | 1·N01 |
+| unique-positioning-agencies | 14 | [Why "Niching Down" Is a Trap](https://app.cxl.com/session/why-niching-down-trap/learn) | 1·N00b |
+| unique-positioning-agencies | 15 | [The Segment Attributes Framework](https://app.cxl.com/session/segment-attributes-framework/learn) | 1·N00b |
+| unique-positioning-agencies | 16 | [Exercise: Find your struggles](https://app.cxl.com/session/exercise-find-your-struggles/learn) | 1·N00b |
+| unique-positioning-agencies | 18 | [Exercise: Find your RAGE](https://app.cxl.com/session/exercise-find-your-rage/learn) | 1·N00b |
+| using-ai-audience-research-and-social-listening | 01 | [Using AI for audience research and social listening](https://app.cxl.com/module/using-ai-audience-research-and-social-listening/learn) | 2·H2、2·H4 |
+| validate-scale-your-linkedin-ads | 08 | [Audience and Cost Management - Part](https://app.cxl.com/session/audience-and-cost-management-part-1/learn) | 4·F05 |
 
 ## 现状（2026-12-24）
 

@@ -91,9 +91,14 @@ def main(readme, bundle):
     # 课程索引
     idx = {}
     for big, i, (s, n) in allrefs: idx.setdefault((s, n), []).append(f'{big.split()[0]}·{i}')
-    md += ['## 用到的课程（按课、讲排）', '', '原文在本机 `D:/korey_seo/scratch_offload/cxl_1209/courses/<课程目录>/<讲号>_*.transcript.txt`（视频逐字稿）或 `.page.txt`（只有页面）。课程原文是付费内容，只放本机，不进本仓库。', '',
-           '| 课程目录 | 讲 | 用在哪些小步 |', '|---|---|---|']
-    for (s, n) in sorted(idx): md.append(f'| {s} | {n} | {"、".join(sorted(set(idx[(s, n)])))} |')
+    md += ['## 用到的课程（按课、讲排）', '', '原文在本机 `D:/korey_seo/scratch_offload/cxl_1209/courses/<课程目录>/<讲号>_*.transcript.txt`（视频逐字稿）或 `.page.txt`（只有页面）。课程原文是 CXL 付费内容，不放进本仓库；有 CXL 账号的可以点下表链接看原课。', '',
+           '| 课程目录 | 讲 | 这一讲（CXL 页面，要 CXL 账号） | 用在哪些小步 |', '|---|---|---|---|']
+    for (s, n) in sorted(idx):
+        pg = sorted(glob.glob(os.path.join(CXL, s, n + '_*.page.txt')))
+        head = open(pg[0], encoding='utf-8', errors='replace').read().split('\n')[:2] if pg else ['', '']
+        url = head[1].split('?')[0].strip() if len(head) > 1 and head[1].startswith('http') else ''
+        tl = head[0].strip().replace('|', '/')
+        md.append(f'| {s} | {n} | {f"[{tl}]({url})" if url else tl} | {"、".join(sorted(set(idx[(s, n)])))} |')
     open(readme, 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     # 原文合集（本机自看）
     b = ['# 选渠道 7 大步引用的 CXL 课程原文（本机自看，不外传）', '']
