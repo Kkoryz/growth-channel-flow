@@ -1,0 +1,15 @@
+channel_id,file,url,summary,date,tool
+seo,ac_hotel_revenue_management_services.txt,https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=ca&q=hotel%20revenue%20management%20services,自动补全 10 条，含 companies / top ... companies 等找服务商意图，无加拿大地名,2026-12-23,WebFetch
+seo,serp_outsourced_rm_canada.txt,https://www.hospitalitynet.org/news/4135641/hotel-revenue-management-without-a-revenue-manager,结果页前列是行业媒体、软件厂商、欧洲服务商；加拿大独立酒店托管服务商站点几乎没有,2026-12-23,WebSearch
+reddit,bp_forums_activity.txt,https://www.biggerpockets.com/forums/48,BiggerPockets 最近 15 帖 0 条酒店；汽车旅馆帖约 17 个分散在 6 个版块，不是每周有；不显示版主,2026-12-23,WebFetch
+reddit,reddit_aggregator.txt,https://painonsocial.com/subreddits/hotel-managers,r/hotels 12–21 万、r/askhotels 约 20 万（住客和员工）、r/hospitality 3.5 万；无汽车旅馆业主专版,2026-12-23,WebSearch
+facebook_groups,facebook_groups_search.txt,https://hotelminder.com/ten-tips-to-better-manage-your-hotel-facebook-page,服务商自建群 Sales and Marketing for Independent Hotel Owners & Managers；成员数未取到；加拿大汽车旅馆业主群没找到,2026-12-23,WebSearch
+linkedin,linkedin_groups_search.txt,https://www.eventtemple.com/hotel-sales/top-10-linkedin-groups-for-hotel-sales,"从业者大群 7,000+ 到 33,000+（博客数字），业主专群没找到",2026-12-23,WebSearch
+reviews,reviews_directories.txt,https://hoteltechreport.com/news/hotel-revenue-management-services,HotelTechReport 收益服务和顾问名单 9 家，无评分；Clutch 酒店行业数字营销分类上百页；BBB 加拿大 hotel management 27 家,2026-12-23,WebFetch
+partners,partners_directories.txt,https://www.siteminder.com/news/siteminder-partner-program/,SiteMinder 专家伙伴计划上线 100+ 顾问；Little Hotelier、Pricepoint 也有服务伙伴目录和推荐奖励,2026-12-23,WebSearch
+borrowed,borrowed_podcasts_media.txt,https://www.hospitalitynet.org/work-with-us/suppliers,"独立酒店业主播客 6 个；Hospitalitynet 供应商发文年费 $2,399 起",2026-12-23,WebFetch
+all,market_size.txt,https://horwathhtl.com/publication/canada-hotels-chains-report-2026/,"加拿大约 7,560 家酒店，独立占 72%（约 5,440 家），独立平均 38 间房",2026-12-23,WebFetch
+all,similar_brands.txt,https://founderreports.com/interview/weekender-management/,相似品牌（短租托管、收益外包、小酒店定价软件）：早期靠人脉和转换客户、先免费试用、有案例后开搜索广告,2026-12-23,WebSearch
+geo,emerging_channels.txt,https://canarytechnologies.com/de/post/best-hotel-revenue-management-services,AI 类问题的网页回答多引用软件指南，点名服务商少；新兴：HotelMinder 专家撮合网络、Borderless 联盟、Journey,2026-12-23,WebSearch
+xiaohongshu,xhs_wechat.txt,https://canada.businessesforsale.com/canadian/canada-grey-motor-inn-in-hanna.aspx,中文搜索只返回英文挂牌页，没有华人业主经营笔记,2026-12-23,WebSearch
+all,fee_range.txt,https://barnhill-website.pages.dev/answers/how-much-does-hotel-revenue-management-cost,"外包收益管理每家每月 $1,500–$5,000（美国卖方页），小酒店软件 $300–$500",2026-12-23,WebSearch

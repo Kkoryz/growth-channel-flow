@@ -1,0 +1,3 @@
+采集 2026-12-23，WebSearch（reddit.com 本身上一步 403，这里只用第三方汇总页）
+https://painonsocial.com/subreddits/hotel-managers ：r/hotels 标 210K（别处 120K、122K），r/askhotels 约 200K（说明写给住客和员工），r/hospitality 35K，r/BnB 25K。没有汽车旅馆业主专版。
+要点：Reddit 上酒店版块以员工和住客为主，看不出业主每周在。

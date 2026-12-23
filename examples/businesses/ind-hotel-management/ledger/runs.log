@@ -1,0 +1,4 @@
+run_id	skill	biz	status	ego_space	pages_ok	pages_failed	note
+20261223-1735-growth-chain	growth-chain	ind-hotel-management	approved	-	0	0	行业输入模式最小档；intake 和 hangouts 复制进 00_intake
+20261223-1737-growth-feasibility	growth-feasibility	ind-hotel-management	approved	-	16	3	行业输入模式试跑 F01–F09；采证用 WebSearch/WebFetch 代替 ego（任务指定），约 22 次搜索、12 次读页，失败 3 页（SiteMinder 专家目录 403、Reddit 403 沿用地图、Meta 广告库没采）；复评两轮，第二轮一致；feasibility_score check、build_report 都 PASS
+20261224-0117-growth-feasibility	growth-feasibility	ind-hotel-management	approved	-	0	1	按行业输入模式新默认经营阶段（已有少量客户）重判：abm、referral（主会话改）、pr 改 pass；增长表前三名复评两轮（第一轮第二名不一致，主表不改分，第二轮一致）；定向开发补 F09 账（R16–R24）；WebSearch 2 次、WebFetch 1 页失败（CRTC 403）；feasibility_score check、build_report、quote_check 都 PASS

@@ -1,0 +1,4 @@
+采集 2026-12-23，WebSearch（中文）
+"加拿大 汽车旅馆 生意 买卖 小红书 经营"：只返回英文挂牌页（https://canada.businessesforsale.com/canadian/canada-grey-motor-inn-in-hanna.aspx 等），没有小红书笔记或华人业主经营内容。
+去处地图："WhatsApp / 微信同乡群"仅LLM，没搜；E22 经纪人说新移民进入汽车旅馆行业（没说哪国移民）。
+要点：说中文的汽车旅馆买家有迹象（移民买店），没查实。

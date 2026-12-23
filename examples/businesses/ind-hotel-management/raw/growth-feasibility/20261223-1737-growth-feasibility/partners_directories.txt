@@ -1,0 +1,6 @@
+采集 2026-12-23，WebSearch（siteminder.com 直接打开 403）
+https://www.siteminder.com/integrations/find-an-expert/hotel-management-consultants/ ：SiteMinder "Find an Expert" 顾问目录和专家伙伴计划（403，未能打开，只读到搜索摘要：列在目录里可被找帮手的酒店人看到）。
+https://www.siteminder.com/news/siteminder-partner-program/ ：伙伴计划，上线时 100 多家顾问加入（收益、数字营销、网站）。
+https://www.littlehotelier.com/partner-programs ：Little Hotelier 伙伴计划，推荐酒店成为付费客户有奖励。
+https://partners.pricepoint.co/partner/peak-hospitality-management ：Pricepoint 服务伙伴目录收录西加拿大独立酒店收益顾问。
+要点：PMS、渠道管理器、定价软件厂商都有服务伙伴目录和推荐计划，互补、不竞争、客户同是独立酒店。

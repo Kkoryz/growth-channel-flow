@@ -1,0 +1,69 @@
+# growth-intake：课程四象限、两个判定问题、画像组成部分、每个象限的渠道取向、渠道验证方法。
+# 依据全部来自 references/business_model.md：括号里的 S 编号是那份笔记第 7 节的出处（课程原文引语，check_quotes.py 已核对）。
+# 只写课程明确说过的：课程没讲的渠道不给取向，第 10 步照常评；不写推断。
+# 渠道键只用 growth-feasibility/rubric.yaml 的 channels 键。
+# 中文渠道（小红书、微信）课程没有出处，已删掉 chinese 一节。
+
+quadrants:
+  BL:
+    name: B2B 获取线索
+    case: HR 软件公司
+    best_for: "Software companies, professional services, enterprise solutions"
+    cite: 'plan-validate-and-scale-your-ppc-campaigns/07 "Best for: Software companies, professional services, enterprise solutions"（页面）'
+  BE:
+    name: B2B 电商
+    case: 餐厅供应商（面向小老板）
+    best_for: "B2B marketplaces, suppliers, trade-focused businesses"
+    cite: 'plan-validate-and-scale-your-ppc-campaigns/07 "Best for: B2B marketplaces, suppliers, trade-focused businesses"（页面）'
+  CL:
+    name: B2C 获取线索
+    case: 上门维修保养公司
+    best_for: "Service businesses, local companies, property-related services"
+    cite: 'plan-validate-and-scale-your-ppc-campaigns/07 "Best for: Service businesses, local companies, property-related services"（页面）'
+  CE:
+    name: B2C 电商
+    case: 登山靴零售
+    best_for: "Specialty retail, hobbyist products, gear and equipment"
+    cite: 'plan-validate-and-scale-your-ppc-campaigns/07 "Best for: Specialty retail, hobbyist products, gear and equipment"（页面）'
+
+questions:
+  who:
+    ask: 卖给企业还是个人
+    B: 买家是企业或企业里的人（卖给其他公司、卖给餐厅）；卖给小老板也算 B2B，老板本人就是决策人
+    C: 买家是个人消费者，单个终端用户自己买
+    cite: [S01, S02, S03, S20, S21, S22, S23, S24]
+  conversion:
+    ask: 先拿线索还是在线成交
+    L: 先拿到线索或询价，成交在后面；看单条线索成本、获客成本，以及线索有没有变成客户
+    E: 在网站上直接购买；看购买数、收入和广告回报率（ROAS）。课程的 B2B 电商案例测试时也以拿线索为目标，按画像现在的实际成交方式判
+    cite: [S26, S27, S28, S29, S30, S31, S32, S33, S34, S35, S36, S37, S38, S39, S40]
+
+# 2026-12-23 补：前七项来自 growth-strategy/24 等（SKILL.md N01 表），放前面；原九项按 ppc/08 讲课顺序原样保留在后面。
+persona_fields: [要办的事, 需求层受众, 认知阶段, 谁拍板, 替代方案, 转化分量, 去处种子, 人口特征, 职位角色（卖给企业时）, 公司概况（卖给企业时）, 目标和动机, 痛点和受挫点, 购买行为和买家旅程, 沟通偏好, 产品和品牌偏好（电商时）, 爱好兴趣和关联品牌]   # S41–S53
+
+channels:
+  BL:
+    focus:
+      google_ads: "课程的 HR 软件案例用 Google 搜索拿线索，复盘说线索能变成客户就值得投（S72、S73）"
+      linkedin_ads: "能按职位、公司定向，课程说 HR 软件必须测（S67、S68）；适合要线索、终身价值或单笔金额大的 B2B（S74、S75）"
+    skip:
+      meta_ads: "在 Meta 上按 HR 总监职位只找到很小的受众，课程说软件公司用 LinkedIn 更合适（S69、S68）"
+  BE:
+    focus:
+      linkedin_ads: "课程的餐厅供应商案例用 LinkedIn 按餐厅老板等职位定向，并用上传名单做再营销（S76、S77）"
+    skip: {}
+  CL:
+    focus:
+      google_ads: "画像在研究阶段，课程说可以用搜索广告接住（S78）"
+      meta_ads: "课程判断这类画像在 Instagram 等平台上，Instagram 属于 Meta 广告平台（S79、S80）"
+    skip: {}
+  CE:
+    focus:
+      meta_ads: "课程说卖登山靴用 Meta 广告更合适，案例用 Facebook 拉新，容易找到目标受众（S70、S81、S82）"
+    skip:
+      linkedin_ads: "课程说 LinkedIn 不是卖登山靴的地方（S71）"
+
+verify:
+  linkedin_ads: "建占位广告系列（开户免费），按画像的职位、学历、公司行业和规模加定向，看匹配人数；按爱好词只找到很小的受众就不合适（S93、S94、S95、S71）。再营销：上传客户名单或用主页互动受众，名单在平台上匹配到的人越多越适合（S103、S104）"
+  meta_ads: "在详细定向里搜画像的兴趣和关联品牌，也可以搜职位看人数，人数很少就不合适（S96、S97、S69）。再营销：网站访客、主页互动、上传名单，匹配到的人越多越适合（S103、S104）"
+  google_ads: "在关键词规划工具里输入画像会搜的常识种子词，看有没有月搜索量和相关建议词；建议词出不来就不是好渠道，换平台（S98、S99、S108、S100、S101）。再营销：网站访客名单（S103、S104）"

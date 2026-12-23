@@ -1,0 +1,6 @@
+采集 2026-12-23，WebSearch（F01 新兴渠道搜索：近 12 个月新平台、社群、AI 入口）
+https://www.hotelmanagement.net/tech/hotelminder-launches-global-network-connecting-hoteliers-industry-experts ：HotelMinder 上线把酒店人和审核过的专家对接的网络（服务商撮合平台，新兴）。
+https://www.hospitalitynet.org/news/4134569/landingplace-hotels-launches-borderless-hotel-alliance-signs-first-hotel ：Borderless Hotel Alliance（独立酒店联盟，给技术、分销、会员资源）。
+https://lodgingmagazine.com/journey-launches-ai-powered-loyalty-platform/ ：Journey（2025 上线，独立酒店会员和发现平台）。
+AI 搜索：WebSearch 问"best hotel revenue management company independent hotels Canada"类问题，回答引用多为软件指南（straight.com、hoteltechreport、canarytechnologies 的"best revenue management services"）和 Pricepoint 伙伴目录里的 Peak Hospitality，点名的服务商很少。https://canarytechnologies.com/de/post/best-hotel-revenue-management-services
+要点：新兴去处是"酒店人—专家撮合平台"和独立酒店联盟，规模和买家活跃度都看不到。

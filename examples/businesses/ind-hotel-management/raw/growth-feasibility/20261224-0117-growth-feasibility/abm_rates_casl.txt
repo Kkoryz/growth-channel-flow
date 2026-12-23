@@ -1,0 +1,15 @@
+采集 2026-12-24，WebSearch 只读搜索结果摘要（没有登录、没有付费）；用途：第 10 步重判后给定向开发补 F09 一行账的比率来源和合规提醒
+
+一、B2B 冷外联（冷邮件）回复率公开基准（搜索 "B2B cold email average reply rate benchmark 2025"，只看搜索摘要，多是发信工具和外包服务商自己的报告）
+- https://belkins.io/blog/cold-email-response-rates ：2025 年全部活动平均回复率 0.45%（严格的陌生联系人口径）；2024 年 5.8%，2023 年 6.8%
+- https://instantly.ai/blog/cold-email-reply-rate-benchmarks ：平台平均回复率 3.43%，前四分之一 5.5%，最好的超过 10%
+- https://reply.io/blog/how-to-improve-your-email-response-rate/ ：多数 B2B 活动 3%–5%
+- https://www.apollo.io/insights/what-is-a-good-benchmark-for-reply-rates-in-cold-outreach ：3%–6% 算正常
+- https://www.cleverly.co/blog/cold-email-benchmarks-by-industry ：各家口径不同，公开平均值 0.45%–4.5%
+要点：按送达邮件算，常见参照约 3%–5%；各家怎么算"回复"不一样，开测后用自己的数替换。
+
+二、加拿大反垃圾邮件法（CASL）对发给企业公开邮箱的规定（搜索 "CASL conspicuous publication exemption business email address implied consent"，只看搜索摘要；监管机构原页 https://crtc.gc.ca/eng/com500/guide.htm 用 WebFetch 打开返回 403，没读到原文）
+- https://crtc.gc.ca/eng/com500/guide.htm （搜索摘要）：第 10(9)(b) 条"醒目公开"默示同意要三条都满足：邮箱是收件人自己公开（或让人公开）的；公开时没写不接收商业邮件；邮件内容和收件人的业务职务相关
+- https://www.torys.com/en/our-latest-thinking/publications/2020/06/fca-confirms-casl-is-constitutional-but-limits-business-communications-exemption （搜索摘要）：联邦上诉法院 CompuFinder 案：不能从第三方名录网站批量抓邮箱来用这条；举证责任在发件人
+- https://iapp.org/news/a/risky-business-to-business-communications-casl-lessons-from-the-compufinder-case （搜索摘要）：同上
+要点：发给加拿大酒店的一对一开发邮件，只用酒店官网或业主自己公开写出的业务邮箱，内容和对方经营职务相关，记下邮箱从哪里看到的；不从名录站批量抓邮箱。合规细节开测前请业主找人核一次（这里不是法律意见）。

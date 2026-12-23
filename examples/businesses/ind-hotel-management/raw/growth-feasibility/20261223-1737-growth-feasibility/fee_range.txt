@@ -1,0 +1,5 @@
+采集 2026-12-23，WebSearch 摘要（卖方页面，只作行业区间）
+https://barnhill-website.pages.dev/answers/how-much-does-hotel-revenue-management-cost ：美国外包收益管理（完整方案）每家酒店每月 $1,500–$5,000，按规模和范围定，固定月费。
+https://hotels.pricelabs.co/blog/hotel-revenue-optimization-software/ ：小酒店定价软件约每月 $300–$500（RoomPriceGenie）。
+https://mavrev.co.uk/advice/the-profit-paradox-why-independent-hotels-are-trading-algorithms-for-outsourced-revenue-management/ ：业主常拿外包和每月约 £300 的收益软件比。
+要点：小型独立酒店、汽车旅馆的线上托管月费估计 $500–$2,500（比完整收益方案低一档，因为房间少），中档约 $1,200；没有中立基准，标"估计"。

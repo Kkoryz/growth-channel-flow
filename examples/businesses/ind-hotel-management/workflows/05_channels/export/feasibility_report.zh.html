@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!-- growth-proposal 报告模板（方案网页版、第 10 步可行性报告、第 16 步单渠道方案客户版共用）。设计规范：design_spec.md（2026-12-14 换开源组件库，和幻灯片 B 浅色咨询同一套）。
+     开源库只走 CDN（版本钉死）：Inter 字体（OFL）、daisyUI 5.8.3（MIT，只合并 table / badge）、Tailwind CSS 4.3.5 浏览器版（MIT，封面图形）、Paged.js（MIT，分页、页眉页脚、页码）。
+     顺序：页面读完 → 放封面图形、给表格和徽标加 daisyUI 类、库的样式标 data-pagedjs-ignore（Paged.js 不改写，原样生效）→ window load（CDN 资源到齐）→ Paged.js 分页 → <html data-paged>。
+     无头打印或截图要加 --run-all-compositor-stages-before-draw --virtual-time-budget=60000。断网时库都加载不到：本文件的样式和分页照旧（Paged.js 也来自 CDN，断网则不分页，按普通长网页显示）。
+     不用 Pico CSS：实测 Paged.js 处理它的样式会卡死、整页空白（2026-12-10）。
+     占位（双花括号包住）：lang title client agency date kicker draft prepared_label date_label body。
+     md_mini.fill_report 没给代理名时按原样删掉"编制"那格和左上角代理名：那两段写法不要改。 -->
+<html lang="zh-CN" data-theme="ro-consult">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酒店线上运营托管：数字营销渠道可行性研究（试跑）</title>
+<!-- Inter 只声明拉丁子集一条、并 preload：Paged.js 排版前会把文档里每条 @font-face 都 load 一遍，Fontsource 整份有 5 个子集，晚到的字体请求会让 Edge 无头打印（--virtual-time-budget）把虚拟时间快进烧完、只打出空白 1 页（实测 2026-12-14） -->
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.2/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style data-pagedjs-ignore>
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.2/files/inter-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+</style>
+<link rel="stylesheet" data-pagedjs-ignore href="https://cdn.jsdelivr.net/combine/npm/daisyui@5.8.3/base/properties.css,npm/daisyui@5.8.3/components/badge.css,npm/daisyui@5.8.3/components/table.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style data-report>
+[data-theme="ro-consult"] {   /* daisyUI 主题变量（和幻灯片同一套） */
+  --color-base-100: #ffffff; --color-base-200: #f4f6f9; --color-base-300: #e2e7ee; --color-base-content: #243042;
+  --color-primary: #0b2a4f; --color-primary-content: #ffffff; --color-accent: #0f8f83; --color-accent-content: #ffffff;
+  --color-warning: #8a5a00; --color-warning-content: #ffffff; --radius-selector: .25rem; --radius-field: .25rem; --radius-box: .375rem; --border: 1px; --depth: 0; --noise: 0;
+}
+:root {
+  --ink: #0b2a4f; --text: #2b3647; --muted: #5d6879; --line: #e3e7ee; --soft: #f5f7fa;
+  --primary: #0b2a4f; --teal: #0f8f83; --teal-ink: #0f7f74;
+  --go-ink: #0b5f58; --test-ink: #6b4e00; --no-ink: #5d6879;
+  --cover: #0a1f3c; --cover-muted: #b4c0d3; --cover-accent: #5eead4;
+  --font: "Inter Variable", "Inter", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+}
+html, body { background: #fff; color: var(--text); font-family: var(--font); font-size: 10.5pt; line-height: 1.6; margin: 0; }
+:lang(zh-CN) body { line-height: 1.7; }
+h1, h2, h3 { line-height: 1.3; color: var(--ink); font-weight: 700; }
+h3 { font-size: 12pt; margin: 5mm 0 2mm; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---- 页面（Paged.js 读 @page） ---- */
+@page { size: A4; margin: 20mm 17mm 18mm 17mm;
+  @top-left { content: string(doctitle); font: 500 8pt var(--font); color: #7b8494; }
+  @top-right { content: string(section); font: 500 8pt var(--font); color: #7b8494; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 600 8pt var(--font); color: #7b8494; }
+  @bottom-left { content: ""; font: 600 8pt var(--font); color: var(--primary); }
+}
+@page :first { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+@media screen {
+  .pagedjs_pages { background: #e9ecf2; }
+  .pagedjs_page { background: #fff; margin: 0 auto 14px; box-shadow: 0 2px 14px rgba(11,42,79,.12); }
+}
+
+/* ---- 封面：和幻灯片封面同一画法（深海军蓝渐变 + 斜向光带 + 左侧青色竖条，图形在 <template id="cover-art">），不放 logo ---- */
+.cover { position: relative; width: 210mm; height: 297mm; break-after: page; display: flex; flex-direction: column; box-sizing: border-box;
+  background: var(--cover); color: #fff; padding: 26mm 20mm 20mm 22mm; overflow: hidden; }
+.cover > * { position: relative; z-index: 1; max-width: 74%; }
+.cover > .art { position: absolute; z-index: 0; inset: 0; max-width: none; pointer-events: none; overflow: hidden; }
+.cover .brand { font-weight: 700; letter-spacing: .02em; font-size: 12pt; color: #fff; margin-bottom: 34mm; }
+.cover .brand::before { content: ""; display: block; width: 16mm; height: 1mm; background: var(--cover-accent); margin-bottom: 6mm; }
+.cover .brand span { color: var(--cover-accent); }
+.cover .kicker { text-transform: uppercase; letter-spacing: .18em; font-size: 9pt; font-weight: 600; color: var(--cover-accent); margin: 0 0 6mm; }
+:lang(zh-CN) .cover .kicker { letter-spacing: .12em; }
+.cover h1 { display: block; color: #fff; font-size: 32pt; line-height: 1.08; margin: 0 0 7mm; font-weight: 700; letter-spacing: -.03em; string-set: doctitle content(text); text-wrap: balance; }
+:lang(zh-CN) .cover h1 { line-height: 1.22; letter-spacing: -.01em; }
+.cover .for { font-size: 12pt; line-height: 1.6; color: var(--cover-muted); margin: 0; max-width: 125mm; }
+.cover .meta { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; font-size: 9.5pt; color: var(--cover-muted);
+  border-top: 1px solid rgba(255,255,255,.18); padding-top: 5mm; max-width: 125mm; }
+.cover .meta b { color: #fff; font-weight: 600; margin-left: 1.5mm; font-variant-numeric: tabular-nums; }
+.cover .meta > div:not(:last-child)::after { content: "·"; margin: 0 3mm; }
+.cover .meta > div:nth-last-child(2)::after { content: none; }
+.cover .meta div:has(> b:empty) { display: none; }   /* 没给代理名、又没走 fill_report 时，不留空的"编制" */
+.cover .pill { display: inline-block; margin-left: 4mm; border: 1px solid rgba(94,234,212,.6); color: #99f6e4; border-radius: 99px; padding: .6mm 3.2mm; font-size: 8.5pt; font-weight: 600; }
+
+/* ---- 正文 ---- */
+main.report { padding: 0; }
+h1 { display: none; }
+h2 { font-size: 16pt; margin: 9mm 0 3mm; padding-bottom: 2mm; border-bottom: 1px solid var(--line); string-set: section content(text); break-after: avoid; letter-spacing: -.01em; }
+h2.part { break-before: page; border: 0; font-size: 22pt; padding: 0; margin-top: 0; }
+main.report > h2.part:first-child { break-before: auto; }
+h2.part::before { content: ""; display: block; width: 14mm; height: 1.1mm; background: var(--teal); margin-bottom: 5mm; }
+h2[data-num]::before { content: attr(data-num); display: inline-flex; align-items: center; justify-content: center; width: 7.5mm; height: 7.5mm; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: 10pt; margin-right: 3mm; vertical-align: 2px; font-variant-numeric: tabular-nums; }
+p { margin: 0 0 3mm; }
+strong { color: var(--ink); font-weight: 700; }
+main.report ol, main.report ul { padding-left: 5mm; margin: 0 0 3mm; } main.report ol { list-style: decimal; } main.report ul { list-style: disc; }
+li { margin-bottom: 1.6mm; }
+li::marker { color: var(--teal); font-weight: 700; }
+
+/* 表格（daisyUI table 类由脚本加上）：表头小字灰、下面一条海军蓝线；行之间细线 */
+table { width: 100%; border-collapse: collapse; font-size: 9.3pt; margin: 2mm 0 5mm; }
+thead { display: table-header-group; }
+th { color: var(--muted); font-weight: 600; font-size: 8.3pt; letter-spacing: .03em; text-align: left; padding: 2mm 3mm 2mm 0; border-bottom: .5mm solid var(--primary); }
+td { padding: 2.2mm 3mm 2.2mm 0; vertical-align: top; border-bottom: 1px solid var(--line); background: #fff; }
+tr { break-inside: avoid; }
+td:first-child { font-weight: 600; color: var(--ink); }
+th.c-short, td.c-short { width: 1%; white-space: nowrap; padding-right: 6mm; }
+th.c-num, td.c-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* KPI 卡：{.kpi} 表格 */
+table.kpi { border: 0; background: none; }
+table.kpi thead { display: none; }
+table.kpi tbody { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3mm; }
+table.kpi tr { display: flex; flex-direction: column-reverse; border: 1px solid var(--line); border-top: .8mm solid var(--teal); background: #fff; border-radius: 0 0 1.2mm 1.2mm; padding: 3mm 4mm; }
+table.kpi td { border: 0; padding: 0; background: none !important; }
+table.kpi td:nth-child(2) { font-size: 15pt; font-weight: 700; color: var(--ink); line-height: 1.2; letter-spacing: -.01em; }
+table.kpi td:first-child { font-weight: 500; color: var(--muted); font-size: 8.8pt; }
+
+/* 时间轴：{.timeline} 表格 */
+table.timeline { border: 0; }
+table.timeline thead { display: none; }
+table.timeline tbody { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; border-top: .6mm solid #d5dbe4; padding-top: 5mm; }
+table.timeline tr { display: block; padding: 3mm 4mm; position: relative; border: 1px solid var(--line); border-radius: 1.2mm; }
+table.timeline tr::before { content: ""; position: absolute; top: -7.4mm; left: 4mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: #fff; border: .6mm solid var(--primary); box-sizing: border-box; }
+table.timeline td { display: block; border: 0; padding: 0; background: none !important; }
+table.timeline td:first-child { font-size: 11pt; font-weight: 700; color: var(--teal-ink); margin: 0 0 2mm; }
+table.timeline td + td { font-size: 9pt; color: var(--text); margin-bottom: 1.5mm; }
+
+/* 评分表：{.score}，1–10 分每 2 分一档用青色深浅，结论用文字色 + 粗体 */
+table.score { font-size: 8.8pt; }
+table.score th { font-size: 8pt; padding: 2mm 1.6mm; vertical-align: bottom; }
+table.score th:nth-child(n+2):nth-child(-n+6):not(:last-child) { width: 15mm; text-align: center; }   /* 最后一列（常是"下一步"文字）不固定宽，免得挤成一字一行 */
+table.score td.s { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+td.s5 { background: #bfe6e0 !important; color: var(--ink); }
+td.s4 { background: #e3f4f1 !important; color: var(--ink); }
+td.s3 { background: #f6f8fa !important; color: var(--text); }
+td.s2, td.s1 { background: #fff !important; color: var(--muted); }
+td.v-go, td.v-test, td.v-no { font-weight: 700; white-space: nowrap; }
+td.v-go { color: var(--go-ink); } td.v-test { color: var(--test-ink); } td.v-no { color: var(--no-ink); }
+
+/* 待确认徽标（daisyUI badge 类由脚本加上） */
+.tbc { display: inline-block; height: auto; background: #fff3d1; color: #6b4e00; border: 1px solid #ecd189; border-radius: 1mm; padding: 0 1.8mm; font-size: 7.5pt; font-weight: 600; line-height: 1.6; vertical-align: 1px; margin-left: 1mm; white-space: nowrap; }
+code { background: var(--soft); color: var(--ink); padding: 0 1mm; border-radius: 1mm; font-size: .92em; font-family: Consolas, "Cascadia Mono", monospace; }
+@media screen { body { margin: 0; } }
+</style>
+<script>
+// Paged.js 不自动跑（auto:false）：页面读完（DOMContentLoaded）先做三件同步的事——放封面图形、给表格和徽标加 daisyUI 类、
+// 库的样式标 data-pagedjs-ignore（Paged.js 不改写，原样生效）；等 window load（CDN 的样式、脚本、preload 的字体都到齐）再分页，
+// 排完给 <html> 打 data-paged。不在这里用定时器等：Edge 无头打印的虚拟时间会把等待快进掉。
+window.PagedConfig = { auto: false, before: function () {
+  var t = document.getElementById('cover-art'), a = document.querySelector('.cover > .art');
+  if (t && a) a.appendChild(t.content.cloneNode(true));
+  document.querySelectorAll('main.report table').forEach(function (e) { e.classList.add('table'); });
+  document.querySelectorAll('.tbc').forEach(function (e) { e.classList.add('badge', 'badge-soft', 'badge-warning'); });
+  document.querySelectorAll('style:not([data-report])').forEach(function (s) { s.setAttribute('data-pagedjs-ignore', ''); });
+} };
+window.addEventListener('load', function () {
+  if (window.PagedPolyfill) window.PagedPolyfill.preview().then(function () { document.documentElement.setAttribute('data-paged', '1'); });
+});
+</script>
+<script src="https://unpkg.com/pagedjs/dist/paged.polyfill.js"></script>
+</head>
+<body>
+<section class="cover">
+  <div class="art" aria-hidden="true"></div>
+  <div class="brand">&nbsp;</div>
+  <div>
+    <p class="kicker">数字营销渠道可行性研究</p>
+    <h1>酒店线上运营托管：数字营销渠道可行性研究（试跑）</h1>
+    <p class="for"></p>
+  </div>
+  <div class="meta">
+    
+    <div>日期<b>2026-12-24</b></div>
+    <div><span class="pill">草稿，待确认</span></div>
+  </div>
+</section>
+<!-- 封面图形（Tailwind 渐变工具类）：深海军蓝渐变底，右侧三道低饱和斜向光带 + 一条细光线；左边一条青色竖条。和幻灯片封面同一套，改一处同步另一处 -->
+<template id="cover-art">
+  <div class="absolute inset-0 bg-linear-to-br from-[#08192f] via-[#0a2242] to-[#0c2b52]"></div>
+  <div class="absolute top-[30%] right-[-10%] h-[150%] w-[30mm] rotate-[34deg] origin-top bg-linear-to-b from-[#2a9d8f]/0 via-[#2a9d8f]/30 to-[#2a9d8f]/0"></div>
+  <div class="absolute top-[25%] right-[-40%] h-[150%] w-[45mm] rotate-[34deg] origin-top bg-linear-to-b from-[#3b82c4]/0 via-[#3b82c4]/22 to-[#3b82c4]/0"></div>
+  <div class="absolute top-[28%] right-[-22%] h-[150%] w-px rotate-[34deg] origin-top bg-linear-to-b from-white/0 via-white/45 to-white/0"></div>
+  <div class="absolute inset-y-0 left-0 w-[2mm] bg-linear-to-b from-[#2dd4bf] to-[#0f8f83]"></div>
+</template>
+<main class="report">
+<h2 data-num="1">一页结论</h2>
+<table class="kpi"><thead><tr><th>评估渠道数</th><th>本季测试</th><th>下季候选</th><th>不做</th></tr></thead><tbody><tr><td>34</td><td>2</td><td>2</td><td>4</td></tr></tbody></table>
+<ul><li>本季先测两个：<strong>定向开发</strong>（增长：点名目标酒店，一对一发邮件、打电话或上门）和<strong>借势</strong>（品牌：业主常听的播客、协会通讯、行业媒体客座文章）。</li><li>下季候选：<strong>Google 搜索广告</strong>和 <strong>SEO 自然搜索</strong>。Google 搜索广告和定向开发只差 0.5 分，定了测试预算就可以提前。</li><li>不做：Google 商家资料、Google 本地服务广告（远程交付，没有当面服务地址）、B2B 平台（卖的是服务）、公开招标门户（买家是私营业主）。</li><li>这一版按"已有少量客户、还没有稳定的获客渠道"来评：要先有客户才能做的定向开发、客户转介绍、媒体报道都过了门槛，定向开发因此排到增长渠道第一。</li><li>所有渠道的资源都标了"资源不够"：按没有预算、没有专人来评。定向开发最先要补的是人手：名单、快照和草稿我们出，发送、打电话和上门要你们本人来。</li></ul>
+<h2 data-num="2">我们怎么评</h2>
+<ul><li>先把 34 个可能的渠道全部列上，不预先排除，再逐个收窄。</li><li>每个渠道先过门槛：成本明显太高或买家明显太少的不做；条件还没到的（还没有订阅名单、还没找到活跃版块、网站访客还太少）放进待测清单并写清什么时候再看；只是缺预算、缺人手、缺技能的照常打分，在资源格标"资源不够"。</li><li>经营阶段按"已有少量客户、还没有稳定的获客渠道"评：门槛里要求"先有客户""先弄清哪类客户最合适"的渠道，按条件已到处理。你们的实际阶段不同，结论要重评。</li><li>过了门槛的打三项分，每项 1–10 分（可一位小数），总分满分 30：<ul><li>相关度：买家在这个渠道的证据越多越高（买家原话、平台数据、同类服务商在不在）；</li><li>竞争能力：同类服务商越少、越容易被看到越高；</li><li>潜在触达：能接触到的对口业主越多越高（企业客户按人数分档：2 万以上最高，300 人以下最低）。</li></ul></li></ul>
+<ul><li>资源匹配也打分，但只作参考，不计入总分、不影响排名；低于 5 分的标"资源不够：缺什么"。</li><li>1–10 分每两分一档，每档都写了定义；同一张表所有渠道用同一把尺子，前后一致比打得准更要紧。</li><li>增长渠道（看询盘和签约）和品牌渠道（看认知、互动和品牌搜索）分两张表排，不跨表比。</li><li>两张表的前三名请另一个人只看证据重打了一次，前两名和先后要一致才算定。</li><li>"把握低"指这个分靠判断多、实测证据少（三项里有两项以上没有采到数据）。</li><li>线下渠道（展会、商会、赞助、自办活动、电话陌拜）照常打分，只作参考，不在我们的服务范围。</li></ul>
+<h2 data-num="3">增长渠道评分</h2>
+<table class="score"><thead><tr><th>渠道</th><th class="c-short">相关度</th><th class="c-short">竞争能力</th><th class="c-short">潜在触达</th><th class="c-short">总分（满分 30）</th><th class="c-short">结论</th><th class="c-short">资源匹配（参考）</th></tr></thead><tbody><tr><td>定向开发（ABM：点名目标客户 + 一对一触达）</td><td class="s s3 c-short">5.5</td><td class="s s4 c-short">6.5</td><td class="s s3 c-short">6.0</td><td class="c-short">18.0</td><td class="v-go c-short">本季测试</td><td class="c-short">3.0 资源不够：缺人手</td></tr><tr><td>Google 搜索广告</td><td class="s s3 c-short">6.0</td><td class="s s3 c-short">6.0</td><td class="s s3 c-short">5.5</td><td class="c-short">17.5</td><td class="v-test c-short">下季候选</td><td class="c-short">3.0 资源不够：缺预算</td></tr><tr><td>联盟和佣金推荐</td><td class="s s3 c-short">5.5</td><td class="s s4 c-short">7.0</td><td class="s s2 c-short">4.0</td><td class="c-short">16.5</td><td class="v-test c-short">待测清单（条件没到）</td><td class="c-short">4.0 资源不够：缺人手</td></tr><tr><td>LinkedIn 广告</td><td class="s s3 c-short">5.0</td><td class="s s3 c-short">6.0</td><td class="s s3 c-short">5.5</td><td class="c-short">16.5</td><td class="v-test c-short">待测清单</td><td class="c-short">2.0 资源不够：缺预算</td></tr><tr><td>LinkedIn</td><td class="s s3 c-short">5.0</td><td class="s s3 c-short">5.0</td><td class="s s3 c-short">6.0</td><td class="c-short">16.0</td><td class="v-test c-short">待测清单</td><td class="c-short">3.5 资源不够：缺人手</td></tr><tr><td>评论和目录站</td><td class="s s3 c-short">4.5</td><td class="s s4 c-short">6.5</td><td class="s s3 c-short">5.0</td><td class="c-short">16.0</td><td class="v-test c-short">待测清单</td><td class="c-short">4.0 资源不够：缺人手</td></tr><tr><td>电话陌拜和上门拜访</td><td class="s s2 c-short">4.0</td><td class="s s3 c-short">6.0</td><td class="s s3 c-short">6.0</td><td class="c-short">16.0</td><td class="c-short">传统渠道参考</td><td class="c-short">2.5 资源不够：缺人手</td></tr><tr><td>Meta 广告</td><td class="s s3 c-short">4.5</td><td class="s s3 c-short">6.0</td><td class="s s3 c-short">5.0</td><td class="c-short">15.5</td><td class="v-test c-short">待测清单</td><td class="c-short">2.5 资源不够：缺预算</td></tr><tr><td>客户转介绍（线上推荐计划）</td><td class="s s3 c-short">6.0</td><td class="s s4 c-short">7.0</td><td class="s s1 c-short">2.0</td><td class="c-short">15.0</td><td class="v-test c-short">待测清单</td><td class="c-short">4.0 资源不够：缺人手</td></tr><tr><td>展示、视频和其他平台广告</td><td class="s s2 c-short">3.0</td><td class="s s3 c-short">6.0</td><td class="s s2 c-short">4.0</td><td class="c-short">13.0</td><td class="v-test c-short">待测清单（条件没到）</td><td class="c-short">2.5 资源不够：缺预算</td></tr><tr><td>Facebook 群</td><td class="s s3 c-short">5.5</td><td class="s s3 c-short">5.0</td><td class="s s1 c-short">2.0</td><td class="c-short">12.5</td><td class="v-test c-short">待测清单</td><td class="c-short">3.0 资源不够：缺人手</td></tr><tr><td>微信（公众号、视频号、社群）</td><td class="s s2 c-short">3.0</td><td class="s s4 c-short">7.0</td><td class="s s2 c-short">2.5</td><td class="c-short">12.5</td><td class="v-test c-short">待测清单（条件没到）</td><td class="c-short">3.0 资源不够：缺人手</td></tr><tr><td>Google 商家资料</td><td class="c-short">—</td><td class="c-short">—</td><td class="c-short">—</td><td class="c-short">—</td><td class="v-no c-short">不做</td><td class="c-short">—</td></tr><tr><td>B2B 平台（阿里国际站等）</td><td class="c-short">—</td><td class="c-short">—</td><td class="c-short">—</td><td class="c-short">—</td><td class="v-no c-short">不做</td><td class="c-short">—</td></tr><tr><td>公开招标门户</td><td class="c-short">—</td><td class="c-short">—</td><td class="c-short">—</td><td class="c-short">—</td><td class="v-no c-short">不做</td><td class="c-short">—</td></tr><tr><td>Google 本地服务广告</td><td class="c-short">—</td><td class="c-short">—</td><td class="c-short">—</td><td class="c-short">—</td><td class="v-no c-short">不做</td><td class="c-short">—</td></tr></tbody></table>
+<ul><li><strong>定向开发</strong>：投资者在业主论坛里直接问"能不能推荐几家能管店的公司"、说"宁愿请专业管理"；加拿大独立酒店约 5,440 家，名字和联系方式大多公开，可以逐家点名；同类托管服务商很少这样一家一家开发。要你们本人发出和跟进，所以资源不够。</li><li><strong>Google 搜索广告</strong>：业主会上网搜管理公司（论坛里有人直接建议"去搜你所在地区的管理公司"），搜索自动补全里也有"收益管理公司""最好的收益管理公司"这类找服务商的词；自然结果被行业媒体和软件厂商占着，加拿大专做独立酒店托管的服务商站点很少。搜索量要开测时用关键词工具核。</li><li>两者接近，取定向开发是因为：你们已经有少量客户，说得出哪类酒店最合适，第一批名单可以从这些客户的同类酒店、同城同行和介绍人起步，回复会比陌生名单高；定向开发主要花人力，不用先拿出一笔输光也能接受的广告预算，而搜索广告现在正卡在没有测试预算上。定了测试预算，搜索广告可以提前上（见第 7 节）。</li><li><strong>LinkedIn 广告</strong>：能按业主、总经理、资产经理的职位定向，但没有业主在 LinkedIn 上找运营方的直接证据，每月要数千美元、撑几个月才看得出结果，先放待测清单。</li><li><strong>客户转介绍</strong>：业主找代管人常靠朋友推荐，同类服务商很少做线上推荐计划；但现在客户只有几家，能推荐的人少，排在后面。先在定向开发里请现有客户介绍同行，有了更多激活客户再搭推荐计划。</li><li><strong>LinkedIn 自然内容</strong>：酒店从业者群很大，但业主专群没找到，相关度只算间接证据。</li><li><strong>评论和目录站</strong>：有对口名单（酒店科技评测站的收益服务名单、外包代理评测站的酒店行业分类），名单上的服务商都没有评价，进去不难；但没有买家说选服务商前会看这些站。现有客户可以先请评价。</li><li><strong>Meta 广告</strong>：家庭汽车旅馆业主在 Facebook 上，但能不能按兴趣找到对口业主、同行投不投都没采到。</li><li><strong>Facebook 群</strong>：业主群存在，但成员数、群规要登录才看得到，触达按看不到打低。</li><li>门槛不过的四个见第 8 节。</li></ul>
+<h2 data-num="4">品牌渠道评分</h2>
+<table class="score"><thead><tr><th>渠道</th><th class="c-short c-num">相关度</th><th class="c-short c-num">竞争能力</th><th class="c-short c-num">潜在触达</th><th class="c-short c-num">总分（满分 30）</th><th class="c-short">结论</th><th>资源匹配（参考）</th></tr></thead><tbody><tr><td>借势（播客、通讯、社区、活动）</td><td class="s s4 c-short c-num">7.0</td><td class="s s3 c-short c-num">5.5</td><td class="s s4 c-short c-num">8.0</td><td class="c-short c-num">20.5</td><td class="v-go c-short">本季测试</td><td>3.5 资源不够：缺人手、缺预算</td></tr><tr><td>商会和线下人脉（商协会、BNI）</td><td class="s s4 c-short c-num">7.5</td><td class="s s3 c-short c-num">6.0</td><td class="s s3 c-short c-num">6.0</td><td class="c-short c-num">19.5</td><td class="c-short">传统渠道参考</td><td>3.0 资源不够：缺人手、缺预算</td></tr><tr><td>SEO 自然搜索</td><td class="s s3 c-short c-num">6.0</td><td class="s s4 c-short c-num">6.5</td><td class="s s3 c-short c-num">5.5</td><td class="c-short c-num">18.0</td><td class="v-test c-short">下季候选</td><td>3.5 资源不够：缺人手、缺技能</td></tr><tr><td>合作伙伴</td><td class="s s3 c-short c-num">5.5</td><td class="s s3 c-short c-num">6.0</td><td class="s s4 c-short c-num">6.5</td><td class="c-short c-num">18.0</td><td class="v-test c-short">待测清单</td><td>3.5 资源不够：缺人手</td></tr><tr><td>展会和行业刊物</td><td class="s s4 c-short c-num">7.0</td><td class="s s3 c-short c-num">5.0</td><td class="s s3 c-short c-num">5.0</td><td class="c-short c-num">17.0</td><td class="c-short">传统渠道参考</td><td>2.0 资源不够：缺预算</td></tr><tr><td>Reddit 和论坛</td><td class="s s4 c-short c-num">6.5</td><td class="s s4 c-short c-num">7.0</td><td class="s s2 c-short c-num">3.0</td><td class="c-short c-num">16.5</td><td class="v-test c-short">待测清单（条件没到）</td><td>4.0 资源不够：缺人手</td></tr><tr><td>PR 和媒体报道</td><td class="s s3 c-short c-num">5.0</td><td class="s s3 c-short c-num">5.0</td><td class="s s4 c-short c-num">6.5</td><td class="c-short c-num">16.5</td><td class="v-test c-short">待测清单</td><td>3.0 资源不够：缺人手</td></tr><tr><td>赞助（社区活动、球队、展会）</td><td class="s s3 c-short c-num">5.0</td><td class="s s3 c-short c-num">5.0</td><td class="s s3 c-short c-num">5.0</td><td class="c-short c-num">15.0</td><td class="c-short">传统渠道参考</td><td>2.0 资源不够：缺预算</td></tr><tr><td>YouTube</td><td class="s s2 c-short c-num">4.0</td><td class="s s4 c-short c-num">7.0</td><td class="s s2 c-short c-num">4.0</td><td class="c-short c-num">15.0</td><td class="v-test c-short">待测清单</td><td>2.5 资源不够：缺人手、缺技能</td></tr><tr><td>AI 搜索（GEO）</td><td class="s s2 c-short c-num">4.0</td><td class="s s3 c-short c-num">6.0</td><td class="s s2 c-short c-num">4.0</td><td class="c-short c-num">14.0</td><td class="v-test c-short">待测清单</td><td>3.0 资源不够：缺人手、缺技能</td></tr><tr><td>自办活动和自建社群</td><td class="s s2 c-short c-num">4.0</td><td class="s s3 c-short c-num">6.0</td><td class="s s2 c-short c-num">4.0</td><td class="c-short c-num">14.0</td><td class="c-short">传统渠道参考</td><td>2.5 资源不够：缺人手</td></tr><tr><td>Facebook 主页</td><td class="s s2 c-short c-num">3.5</td><td class="s s3 c-short c-num">6.0</td><td class="s s2 c-short c-num">4.0</td><td class="c-short c-num">13.5</td><td class="v-test c-short">待测清单</td><td>3.0 资源不够：缺人手</td></tr><tr><td>达人和 UGC</td><td class="s s2 c-short c-num">3.5</td><td class="s s3 c-short c-num">6.0</td><td class="s s2 c-short c-num">4.0</td><td class="c-short c-num">13.5</td><td class="v-test c-short">待测清单</td><td>3.0 资源不够：缺预算</td></tr><tr><td>小红书</td><td class="s s2 c-short c-num">2.5</td><td class="s s4 c-short c-num">8.0</td><td class="s s1 c-short c-num">2.0</td><td class="c-short c-num">12.5</td><td class="v-test c-short">待测清单（条件没到）</td><td>3.0 资源不够：缺人手、缺技能</td></tr><tr><td>邮件订阅和通讯</td><td class="s s2 c-short c-num">4.0</td><td class="s s3 c-short c-num">6.0</td><td class="s s1 c-short c-num">2.0</td><td class="c-short c-num">12.0</td><td class="v-test c-short">待测清单（条件没到）</td><td>4.5 资源不够：缺人手</td></tr><tr><td>TikTok</td><td class="s s1 c-short c-num">2.0</td><td class="s s4 c-short c-num">7.0</td><td class="s s2 c-short c-num">3.0</td><td class="c-short c-num">12.0</td><td class="v-test c-short">待测清单</td><td>2.5 资源不够：缺人手</td></tr><tr><td>Instagram</td><td class="s s2 c-short c-num">2.5</td><td class="s s3 c-short c-num">6.0</td><td class="s s2 c-short c-num">3.0</td><td class="c-short c-num">11.5</td><td class="v-test c-short">待测清单</td><td>3.0 资源不够：缺人手</td></tr><tr><td>X</td><td class="s s1 c-short c-num">2.0</td><td class="s s3 c-short c-num">6.0</td><td class="s s2 c-short c-num">2.5</td><td class="c-short c-num">10.5</td><td class="v-test c-short">待测清单</td><td>4.5 资源不够：缺人手</td></tr></tbody></table>
+<ul><li><strong>借势</strong>：业主自己说协会是人脉和学习的资源、协会展会适合认识供应商；面向独立酒店业主的播客至少有六个在更新，加拿大和北美有行业媒体收客座文章。协会会员上万，触达最大。行业媒体发文要付年费，播客嘉宾位竞争一般。</li><li><strong>SEO 自然搜索</strong>：和 Google 搜索广告同一批找服务商的搜索词，结果页里专做独立酒店托管的服务商站点少；搜索量和 AI 回答的数据出来后复核。要先有网站，起效慢。</li><li><strong>合作伙伴</strong>：订房软件、渠道管理器、定价软件厂商都有服务伙伴目录和推荐计划，客户同是独立酒店、互补不竞争；但目录里已有上百家顾问，也没有业主经软件商找运营方的直接证据。和 SEO 同分，排在 SEO 后面是因为相关度证据更间接。</li><li><strong>PR 和媒体报道</strong>：已有客户的第一个项目、或体检里汇总出的行业数据都可以当新闻点；行业媒体有三分之一读者在酒店业。但要有人受访，客户故事对外前要客户同意，排在后面。</li><li><strong>Reddit 和论坛</strong>：业主确实在投资论坛里问过谁能管店，但酒店帖分散、不是每周都有、说不出负责的版块，先放待测清单。</li><li><strong>AI 搜索</strong>：用网页搜索代问了一题，回答多引用软件指南，点名的服务商少；真 AI 平台的回答出来后复核。</li><li>小红书、微信：说中文的汽车旅馆业主有迹象，没查实，放待测清单。</li></ul>
+<h2 data-num="5">组合检查</h2>
+<ul><li>获客渠道数量：本季测 2 个，下季最多再加 2 个，最终获客渠道控制在 3–4 个。</li><li>长短搭配：本季两个都是中期渠道，没有短期渠道。还在起步阶段，应该偏短期测试，所以要注意两点：定向开发每批 3 条序列两三周就能看到回复率，可以当快速反馈用，但签约要一两个月；短期渠道 Google 搜索广告放在下季候选，一旦定了测试预算就提前上，补上短期这一块。</li><li>新兴和成熟：本季两个都是成熟渠道；AI 搜索、酒店人—专家撮合平台这类新兴去处先放待测清单，不全押新兴。</li><li>先线性后循环：两个本季渠道都按线性渠道用。转介绍现在过了门槛但能推荐的人少，先在定向开发里请现有客户介绍同行，等有一批激活客户再搭线上推荐计划。</li><li>资源不够怎么补：<ul><li>定向开发缺人手：名单研究、一页线上经营快照、3 条序列草稿由我们出（每月约 20 小时）；发送、打电话、上门和诊断通话由你们本人来（每月约 10 小时）。先人工跑通，不先买名单工具。</li><li>借势缺人手和写稿：你们每月出 2 次（一次播客、一篇客座文章），我们写提纲和初稿；行业媒体年费先不交，先投免费的协会通讯和播客。</li></ul></li><li>渠道互相带：<ul><li>同一个人：定向开发和借势都要你们本人出面，合起来每月约十几个小时，开测前先排好时间。</li><li>同一套素材：借势的话题、定向开发的快照、下季搜索广告的落地页和 SEO 的问题页，共用"独立酒店没有收益经理怎么办"这套内容和同一个免费线上经营体检。</li><li>互相预热：没有广告预算做预热，就把借势的节目和文章当预热：先发给目标酒店，再开始一对一联系；定向开发的名单以后也能直接用作搜索广告、LinkedIn 广告的定向名单。下季新增的工时按少算。</li></ul></li><li>线下的商会、展会和电话陌拜分数也不低，但不在我们的服务范围；定向开发里给已点名、已研究过的酒店打电话或上门，和随机陌拜不是一回事。</li></ul>
+<h2 data-num="6">本季测试的渠道：下一步</h2>
+<p><strong>定向开发（点名目标酒店，一对一触达）</strong>：买家在论坛里直接要管理公司的名字，独立酒店名单公开、可以逐家点名，同类托管服务商很少这样做；你们已有少量客户，最合适的酒店类型说得出来，第一批名单可以先从认识你们的同行起步。测试规模估计每月约三十小时工时、不用广告费，估计，第一个月数据出来后替换。</p>
+<ul><li>下一步：出单渠道方案，先按现有客户的酒店类型列第一批 40 家（约 15 家是现有客户的同行或介绍、约 25 家是同类型的新酒店），每家做一页线上经营快照，写 3 条序列（第一条只给快照，第二条补证据，第三条问一个好回答的小问题，不急着约会面），由你们本人发出、打电话或上门。</li><li>加拿大有反垃圾邮件法：一对一开发邮件只发给酒店官网或业主自己公开写出的业务邮箱，内容和对方经营相关，记下邮箱从哪里看到的，不从名录网站批量抓邮箱；开测前请懂这条法规的人核一次。</li></ul>
+<p><strong>借势（播客、协会通讯、行业媒体客座文章）</strong>：业主自己说协会和协会展会是他们找人脉和供应商的地方，面向独立酒店业主的播客有好几个在更新，可借的受众最大。</p>
+<ul><li>下一步：出品牌衡量方案，先列 5 个业主播客和 3 份协会或行业媒体通讯，写好"独立酒店没有收益经理怎么办"的嘉宾提纲，由你们本人去联系；节目和文章出来后先发给定向开发的目标酒店。</li></ul>
+<h2 data-num="7">下季候选：下一步和触发条件</h2>
+<p><strong>Google 搜索广告</strong></p>
+<ul><li>下一步：用关键词工具核"管理公司、收益外包、OTA 托管"这批词的搜索量和点击单价，再搭一页带免费线上经营体检的落地页。</li><li>提前条件：定了一笔输光也能接受的测试预算（估计每月一千多美元广告费加管理工时），就提前到本季和定向开发一起测。</li></ul>
+<p><strong>SEO 自然搜索</strong></p>
+<ul><li>下一步：搭网站时先写 4 个成交页（收益外包、OTA 托管、交接期托管、卖店前整备），用定向开发和搜索广告里反应好的说法和词。</li><li>提前条件：网站已经上线，或者搜索广告里某几个词持续带来询盘。</li></ul>
+<h2 data-num="8">待测清单和不做</h2>
+<p><strong>待测清单（条件没到，写了什么时候再看）</strong></p>
+<ul><li>联盟和佣金推荐：定了佣金比例、找到愿意推荐的经纪人或顾问后。</li><li>展示、视频和其他平台广告：网站月访客到约 5,000 后先做再营销。</li><li>邮件订阅和通讯：有了愿意收通讯的订阅名单后（不买名单）。</li><li>Reddit 和论坛：找到业主每周发帖、说得出负责人的版块后。</li><li>小红书、微信：查实华人汽车旅馆业主在这两个平台活跃后。</li></ul>
+<p><strong>待测清单（过了门槛、排在后面）</strong>：LinkedIn 广告、LinkedIn 自然内容、评论和目录站、Meta 广告、客户转介绍、Facebook 群、合作伙伴、PR 和媒体报道、YouTube、AI 搜索、Facebook 主页、达人、TikTok、Instagram、X。每季复盘时按分数和新证据再排。</p>
+<p><strong>不做</strong></p>
+<ul><li>Google 商家资料、Google 本地服务广告：远程交付、没有当面服务地址，不符合平台要求。</li><li>B2B 平台：卖的是服务，不是实物。</li><li>公开招标门户：买家是私营酒店业主和投资者，不走公开招标。</li></ul>
+<p><strong>传统渠道（只作参考，不在我们的服务范围）</strong></p>
+<ul><li>商会和线下人脉：协会是业主证据最多的去处；自己去时选省级酒店协会，每月固定参加才见效。</li><li>展会和行业刊物：投资大会和协会年会能见到业主和投资者；摊位费和差旅要先算。</li><li>赞助：只挂名换不来对话，和展会、讲座搭着做。</li><li>自办活动和自建社群：先和软件厂商联办线上讲座，自己的社群等客户多了再建。</li><li>电话陌拜和上门拜访：打给酒店前台很难找到决策人，先打给定向开发里已经点名研究过的目标酒店。</li></ul>
+<h2 data-num="9">衡量方案</h2>
+<table><thead><tr><th class="c-short">目标</th><th>指标</th><th>怎么记</th><th>预期值</th><th>多久看一次</th></tr></thead><tbody><tr><td class="c-short">定向开发推进目标酒店</td><td>每批触达家数、回复率、诊断通话数、合格商机数</td><td>表格按家记：触达日期、哪一条序列回复、下一步和负责人；邮件链接加小写的来源标记</td><td>估计，第一个月数据出来后替换</td><td>每周看回复和通话，每月看签约</td></tr><tr><td class="c-short">借势带来认知</td><td>露面次数、自报来源是播客或文章的询盘、品牌搜索趋势</td><td>表单加开放填写的"你是怎么知道我们的"</td><td>估计，第一个月数据出来后替换</td><td>每月看，3 个月和 6 个月复查</td></tr><tr><td class="c-short">询盘变签约</td><td>诊断通话数、签约数、单客成本（含工时）</td><td>表格记每条线索的来源、阶段和负责人</td><td>估计，第一个月数据出来后替换</td><td>每月</td></tr></tbody></table>
+<ul><li>最低设置：体检感谢页记线索；来源标记一律小写、命名固定；表单开放填写来源，整理时再归类（AI 工具、播客名、群名单独计数）；没有客户管理系统就用表格，每条线索记来源。</li><li>定向开发按阶段看：先看触达了几家、几家有回复和互动，再看诊断通话和合格商机，最后才看签约；头一两个月不只盯签约数。</li><li>归因：样本小、周期长，用网站数据、平台后台数、自报来源三路互相印证。</li><li>复盘节奏：每周看运营指标，每月看结果趋势，每季度深度复盘；记一份变更日志。</li></ul>
+<h2 data-num="10">线索交接</h2>
+<ul><li>先定义：线索 = 提交了体检申请、留了联系方式、或在定向开发里回复了的酒店方；合格线索 = 业主、总经理或经营负责人本人，独立酒店或汽车旅馆（或 2–5 家的小集团），在北美，有线上渠道要人持续管。</li><li>谁跟、多快跟：表单进来或收到回复后几分钟内回复，先问两三个问题（几间房、现在谁管线上、最急的事），合格的交你们本人约诊断通话，暂时不合格的设提醒、约两个月后再联系。</li><li>交接字段：来源渠道、提交时间、联系方式、筛选问题答案、是否符合画像、有没有预算、下一步和负责人、你们在通话前后各打一次线索质量分。</li><li>反馈回路：每周把花费（含工时）→ 询盘 → 通话 → 质量分 → 签约连成一张表回看，没签的原因一起记，按它调整画像和渠道判断；通话数降了但质量升了，算方向对。</li></ul>
+<h2 data-num="11">还没测的数据</h2>
+<ul><li>要登录或开户：关键词工具的搜索量和点击单价、LinkedIn 和 Meta 广告的匹配人数、Facebook 业主群的规模和群规、真 AI 平台的回答。</li><li>要你们补：现有客户是哪类酒店、在哪些城市（定向开发第一批名单从这里起）、真实价格和合同期、有没有广告预算、谁出面上播客和打诊断电话、是否能当面服务。</li><li>采不到：同行在 Meta 和 Google 的广告投放情况、软件厂商专家目录页、Reddit 原页、加拿大反垃圾邮件法监管机构的原页（只读到摘要）。</li></ul>
+</main>
+</body>
+</html>

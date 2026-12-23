@@ -1,0 +1,576 @@
+# 第 10 步口径（2026-12-13 由原第 18 步挪来，并吸收原第 10 步 growth-channels）。方法全部来自课程，每项的 cite 写出处（课程目录/课号 + 逐字开头）；
+# 课程只给了因子、没给数值的地方，在 SKILL.md 里标"课程没讲：Claude 规则（待找课）"。课程笔记原文在 references/：framework（Growth Strategy）、search、paid、social_owned、abm（定向开发）、video（视频）、measurement（衡量和归因）、experiment_sales（实验设计和线索交接）。
+
+factors:            # growth-strategy/27：四个因子，各打 1.0–10.0 分（一位小数，刻度业主定），都是分越高越好。scored: true 的三项相加是总分（满分 30），按它排名；
+                    # resources 照打、写依据，scored: false：单列参考，不计入总分、不降档，低于 5.0 只标"资源不够"（业主规则 2026-12-21；课程模板四项等权相加，growth-strategy/29 只说可按约束调权重）
+  relevance:  {zh: 相关度,   scored: true,  cite: 'growth-strategy/27 "the more evidence there is, the higher we score it."'}
+  compete:    {zh: 竞争能力, scored: true,  cite: 'growth-strategy/27 "for bigger channels with high competition, we tend to score it as a lot lower"'}
+  reach:      {zh: 潜在触达, scored: true,  cite: 'growth-strategy/27 "How big is the potential reach of the relevant audience"'}
+  resources:  {zh: 资源匹配, scored: false, gap_below: 5.0, cite: 'growth-strategy/27 "if there''s a high strain, you tend to give it a lower score."'}
+
+attributes:         # 不计分，只用来分表和做组合检查
+  role: {values: [growth, brand], cite: 'growth-strategy/26 "prioritize them separately and work on them separately"'}
+  term: {values: [short, mid, long], cite: 'growth-strategy/29 "You need both."'}
+  maturity: {values: [emerging, mature], cite: 'growth-strategy/24 "mix up the emerging and the mature"'}
+
+gate:               # 打分前先过门槛。pass：打分排序；wait：条件还没到，进待测清单并写明触发条件；fail：不做
+  general: 'growth-strategy/29 "Either the costs are too high or the audience is too small."'
+  wait: 'b2b-gtm-strategy-get-10m-arr/07 "Don''t discount channels forever"'
+
+portfolio:          # 组合规则
+  acquisition_channels_max: 4     # growth-strategy/27 "about three to four on the acquisition side eventually"
+  testing_at_once_max: 2          # growth-strategy/27 "strategically test one or two channels, then per quarter"
+  next_bets_max: 2                # b2b-gtm-strategy-get-10m-arr/07 "list one or two new bets to test before the next review"
+  cites:
+    - 'growth-strategy/27 "about three to four on the acquisition side eventually"'
+    - 'growth-strategy/27 "new channel in, old channel out where possible"'
+    - 'growth-strategy/29 "Don''t test too many channels at once."'
+    - 'b2b-gtm-strategy-get-10m-arr/07 "list one or two new bets to test before the next review"'
+
+verdicts:           # 课程只有两类状态："测试中"和"常规渠道"（growth-strategy/28），外加按分数排序（27）。落到表上分四档（课程没讲：Claude 规则（待找课）），2026-12-15 加第五档"传统渠道参考"（业主规则）；不假定任何渠道已定（业主 2026-12-11）；值是英文方案里的写法
+  本季测试: Test this quarter
+  下季候选: Next quarter
+  待测清单: Backlog
+  不做: Not doing
+  传统渠道参考: Offline (for reference)   # 第五档（2026-12-15）。传统（线下）渠道门槛不是 fail 时一律落这一档，照常打分排名，不占本季测试、下季候选名额，也不进待测清单。来源是业主规则，不是课程结论（课程没讲：业主规则（2026-12-15，只推荐数字渠道），我们是数字营销代理，传统渠道只作参考）。这一节不能加独立注释行（growth-proposal deck.py 按行读）
+
+test_plan:          # 2026-12-13 起第 10 步不写测试卡，这两组字段给第 16 步 growth-channel-ops 的单渠道方案用。只用于增长表的渠道（growth-strategy/28 "this is purely for the growth channels you want to try out"）。28 Channel Plan 模板的 6 项，加 29 LEAP 的阶段基准，再加 28/29 的粗算；测试时长 1–3 个月，按期限逐月的节点（课程举例是第 2、3 个月）（28 "one, two, three months"、29 "after 2 months we expect X, after 3 months Y"）
+  fields: [目标, 假设, 测试时长, 成功标准, 阶段基准, 结果怎么处理, 预算和资源, 怎么测, 粗算]
+  cites:
+    - 'strategic-research-experimentation/10 "There are four main parts to every hypothesis."'
+    - 'strategic-analytics-framework-ga4/03 "Defining success at the end of the campaign is too late"'
+    - 'experimentation-led-gtm/03 "hit success twice before you declare a win"'
+    - 'advanced-experimentation-masterclass/05 "Are you going to iterate? Are you going to implement"'
+    - 'growth-strategy/28 "Why are you testing this channel?"'
+    - 'growth-strategy/29 "back-of-the-napkin math is often enough"'
+    - 'growth-strategy/29 "Time is money, too."'
+    - 'growth-strategy/28 "Don''t get caught in optimization phase"'
+
+brand_plan:         # 品牌表的本季测试、下季候选用这一份，不套增长测试卡（growth-strategy/28 "they should be tested in a different way"）。指标看认知、互动、品牌搜索随时间的变化（26）；做前记基线、做后比（brand-strategy/04）；复查节点第 3、6 个月：品牌认知要 3–6 个月（align-sales-marketing-and-leadership-b2b/02 "Brand recall takes three to six months of dedicated effort"），品牌搜索按半年看涨势（b2b-ambassador-marketing-growth-strategies-2026/01 "over like a six month period"）
+  fields: [目标, 衡量指标, 基线, 复查节点, 结果怎么处理, 预算和资源, 怎么做]
+  cites:
+    - 'growth-strategy/28 "they should be tested in a different way"'
+    - 'growth-strategy/26 "looking at more awareness and engagement KPIs"'
+    - 'growth-strategy/26 "such as brand searches over time"'
+    - 'brand-strategy/04 "before we do an effort in a specific channel versus after"'
+
+# 候选清单：growth-strategy/24 要求先列全再收窄；下面都是课程举过、或有专门课的渠道。共 40 个（30 个通用，10 个带 models 只在对应象限评）。
+# signals 是各渠道课程给的取证点，gate 是该渠道课程给的门槛，null 表示没有门槛。
+# digital: false = 传统（线下）渠道（不写 = true）：照常过门槛、打分、排名，结论一律"传统渠道参考"（门槛 fail 仍是"不做"），
+#   不进本季测试、下季候选、待测清单（课程没讲：业主规则（2026-12-15，只推荐数字渠道））。
+channels:
+  seo:
+    name: SEO 自然搜索
+    en: SEO
+    group: 搜索
+    role: brand
+    term: long
+    maturity: mature
+    signals: 有没有现成的搜索需求和购买意图（高、中、低、零四级）；结果页能不能打赢；先做能成交的钱页；免费工具和计算器算这一行的内容和拿外链做法（seo-link-building/12），不另评（2026-12-14 范围）
+    cite: 'bottom-funnel-seo-strategies-win-tough-niches；growth-strategy/26 把 SEO 列为品牌渠道'
+    gate: 几乎每家都过门槛；只有全新、还没开张的业务先 wait（先投广告验证报价，trigger：开张并验证了报价）。搜索需求多少、结果页打不打得赢放进相关度和竞争能力打分，不再当门槛
+    gate_basis: 课程（run-efficient-organic-and-paid-b2b-campaigns/09 "For almost every company, start with SEO"；全新业务先投广告：sg/yt_surfside_local_seo_course_2026/00）  # 条件和出处见 references/channel_conditions.md
+    probe: Google 结果页前 10 名是谁（大站、官方文档、同行小站）和自动补全；第 13 步已有搜索量（重跑时）直接用，第一轮没有就只用这些免费信号，依据写"待第 13、14 步复核"，不付费查  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  geo:
+    name: AI 搜索（GEO）
+    en: AI search (GEO)
+    group: 搜索
+    role: brand
+    term: mid
+    maturity: emerging
+    signals: 第三方提及多少，AI 引用了哪些来源；用中性提示词跑出的被提及率（样本小时只看方向）；Wikidata 和维基百科条目属实体建设，算这一行，不另评；维基百科要有独立媒体报道才过关注度，不能自己写（课程没讲：免费材料，scratch_offload/social_geo_1214/research_more.md 第 1 节）（2026-12-14 范围）
+    cite: 'ai-visibility-measurement；design-content-strategy-ai-visibility'
+    gate: 默认 pass；买家会不会问 AI 放进相关度按证据打，还没有网站、没有可被引用的页面放进资源匹配打低（资源不计总分，不压排名，只在 resource_gap 写"缺人手 / 缺技能：还没有可被引用的页面"，报告标资源不够）
+    gate_basis: 部分课程（默认过门槛的依据偏弱：sg/yt_vasco_geo_beginner_full_course/00 讲的是产品页写全对哪类业务都管用，不是专讲谁该做 GEO；找课关键词：who should invest in AI search visibility、GEO for service businesses）  # 条件和出处见 references/channel_conditions.md
+    probe: 自己的网站能不能打开、有没有 noindex（robots、meta robots）；用免登录的 AI 搜索页问 3–5 个买家问题、每题 1 次，看点不点名服务商（第 14 步基线已有就直接用；第一轮依据写"待第 13、14 步复核"）  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  gbp:
+    name: Google 商家资料
+    en: Google Business Profile
+    group: 搜索
+    role: growth
+    term: mid
+    maturity: mature
+    signals: 有没有当面服务（门店或上门）；本地竞品的评论数和评论增长速度；Bing Places、Apple 商家资料（Apple Business Connect）用同一套名称、地址、电话和类目同步，算这一行，不另评（whitespark/guides/12 讲 Bing Places 和 ChatGPT 的关系；brightlocal/local-seo-handbook/29 讲 Apple Business Connect）（2026-12-14 范围）
+    cite: 'local_b2c_courses_1210/whitespark、brightlocal（GBP 资格与排名因素）'
+    gate: 必须有当面服务的地址或上门服务区；纯线上、虚拟办公室不能做（fail）
+    gate_basis: 课程  # 条件和出处见 references/channel_conditions.md
+    probe: Google Maps 搜品类词看同行有没有商家资料；地址是否门店或上门服务区查官网和 profile  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  linkedin:
+    name: LinkedIn
+    en: LinkedIn
+    group: 社媒
+    role: growth
+    term: mid
+    maturity: mature
+    signals: B2B；能按职位筛到客户；有人愿意署名出镜
+    cite: 'kb/cards/dm-linkedin；b2b-gtm-strategy-get-10m-arr/03 "where does my ICP spend time?"'
+    gate: 不设 fail：B2B 买家时照常评；买家是个人消费者的本地商家也建一个 LinkedIn 公司页（whitespark/guides/05 "Most local businesses should create a LinkedIn page"），相关度照证据打
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: LinkedIn 公开搜索页（免登录能看到的）里买家职位的人数、公开帖子；买家是否企业主看画像  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  facebook_groups:   # 群和主页分开评：meta/facebook-pages-groups/02 "consider using a Page for advertising and a group for two-way communication."
+    name: Facebook 群
+    en: Facebook groups
+    group: 社媒
+    role: growth
+    term: short
+    maturity: mature
+    signals: 买家所在的群有多少、多活跃（成员数、近 30 天帖子）；群规许不许服务商发言；帖子里真实提问占多少；能不能一小时内回应；读群和回帖要业主登录加群
+    cite: 'local_b2c_courses_1210/meta/facebook-pages-groups/02、03；korey-dm 的群排序和读帖分类'
+    gate: 买家每周在群里提问、群规允许服务商发言、能及时回应时做
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: 公开群的成员数、近 7 天帖数、群规（公开部分）；私密群只看公开简介  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  facebook_page:
+    name: Facebook 主页
+    en: Facebook page
+    group: 社媒
+    role: brand
+    term: mid
+    maturity: mature
+    signals: 买家会不会关注服务商主页、在主页上发消息；竞品主页的粉丝数和更新频率；有没有能每周发一条的素材（可复用 LinkedIn、文章、视频）；能不能营业时间内一小时回评论和消息；粉丝到 100 个以上洞察才有用
+    cite: 'local_b2c_courses_1210/meta/facebook-pages-groups/01、04、08；meta/video-tutorials/01、03'
+    gate: 能长期每周发帖并回复互动时做；做不到时 wait
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: 同行主页近 30 天发帖数和互动；发帖人手是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  youtube:
+    name: YouTube
+    en: YouTube
+    group: 社媒
+    role: brand
+    term: long
+    maturity: mature
+    signals: 有能用画面讲清楚的服务过程（屏幕录制也算）；有人愿意持续出声讲解；有文章、FAQ、客户问题可做底稿；能稳定产出（课程：可持续比频繁重要）；收音画质过得了门槛；选的题要有搜索量（免费材料 Ahrefs：没搜索量就没搜索流量）；结果页前 3 名是百万订阅的大频道时换题（免费材料 Ahrefs："David and Goliath"）
+    cite: 'growth-strategy/26 品牌渠道；references/video.md（mediastorm 剪辑课、tiktok/meta 视频课；B2B YouTube 效果课程无依据）'
+    gate: 买家会搜"怎么做"类视频、且能每月出一条（配一篇文章，视频和网站互相加链接）时做；没人出镜也没人录屏时 wait
+    gate_basis: 部分课程（买家会搜有依据：search hits rather than viral hits；每月一条配文章：sg/yt_surfside_local_seo_course_2026/00 "publish one YouTube video a month that goes along with our blog article"）  # 条件和出处见 references/channel_conditions.md
+    probe: YouTube 搜买家"怎么做"类问题，看前 20 条的发布时间、播放量，前 3 名的视频格式和频道订阅量（免费材料 Ahrefs 的看法）；Google 结果页有没有视频轮播；出镜人手是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  instagram:
+    name: Instagram
+    en: Instagram
+    group: 社媒
+    role: brand
+    term: mid
+    maturity: mature
+    signals: 有视觉素材；能每周至少发 3 次；受众是本地或 C 端；Threads 和 Instagram 交叉发布，算这一行（meta/instagram-organic/02）；Pinterest 自然内容同是视觉找灵感的平台，算这一行，买家用它找灵感的品类在依据里写（brightlocal/review-handbook/05）；Pinterest 广告归 display_video_ads（2026-12-14 范围）
+    cite: 'local_b2c_courses_1210/meta/instagram-organic'
+    gate: 发布节奏能长期维持（每周至少 3 次）时做
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: Instagram 公开标签页或同行账号的帖子数、互动（免登录能看到的）；每周 3 条的人手是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  tiktok:
+    name: TikTok
+    en: TikTok
+    group: 社媒
+    role: brand
+    term: mid
+    maturity: emerging
+    signals: 有人能出镜；细分方向明确；能做成系列
+    cite: 'local_b2c_courses_1210/tiktok'
+    gate: 有内容定位、买家在平台上时做
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: TikTok 免登录搜索页或已有 korey-topics 采集里，买家自述身份的账号和评论  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  x:
+    name: X
+    en: X
+    group: 社媒
+    role: brand
+    term: mid
+    maturity: mature
+    signals: 只作为"客户在哪"清单里的一项；课程不支持把它当流量渠道（社媒带来的访问被高估），只写最小动作
+    cite: 'b2b-gtm-strategy-get-10m-arr/03（ICP 去处清单）；content-strategy-demand-generation/13 "the traffic benefits are a bit overstated"'
+    gate: 只作创始人个人渠道，不当流量渠道
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: X 免登录能看到的同行或买家账号；看不到就跳过  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  reddit:
+    name: Reddit 和论坛
+    en: Reddit and forums
+    group: 社媒
+    role: brand
+    term: mid
+    maturity: mature
+    signals: 要能说出社区名字和负责人；只读；Quora 等问答站算这一行（seo-link-building/04 讲把素材拿去 Quora 回答；AI 搜索常引用 Quora：sg/yt_ahrefs_aeo_course_full_86min/00）；Nextdoor 的商家资料和邻里推荐归 reviews（2026-12-14 范围）
+    cite: 'b2b-gtm-strategy-get-10m-arr/03（Communities）'
+    gate: 买家每周都在、能说出版主或负责人的子版块才做；本地服务业务按服务区域内的买家判（本地版块活跃才算），全球版块再活跃也只作 VoC 来源，不算过门槛
+    gate_basis: 部分课程（本地业务按服务区域判：Claude 规则，待找课：local business Reddit marketing、city subreddit promotion）  # 条件和出处见 references/channel_conditions.md
+    probe: 子版块 about 页的成员数、近 30 天帖子列表里买家发帖数、版主名单（old.reddit.com 公开页）  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  google_ads:
+    name: Google 搜索广告
+    en: Google search ads
+    group: 付费
+    role: growth
+    term: short
+    maturity: mature
+    signals: Keyword Planner 里有词、有量；买家会主动搜；能不能赢竞争；转化追踪装不装得上；Microsoft 广告（Bing 搜索）算这一行，是 Google 搜索广告跑通后的扩量（plan-validate-and-scale-your-ppc-campaigns/29），不另评；展示、再营销、YouTube 视频广告归 display_video_ads（2026-12-14 范围）
+    cite: 'plan-validate-and-scale-your-ppc-campaigns/03、12、13、21'
+    gate: 要有测试预算，而且输光也能接受（业主不规定预算时 wait）；转化追踪必须装得上
+    gate_basis: 课程  # 条件和出处见 references/channel_conditions.md
+    probe: 预算是业主事实，不采；关键词量用第 13 步已有数据（第一轮没有就不写量）  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  meta_ads:
+    name: Meta 广告
+    en: Meta ads
+    group: 付费
+    role: growth
+    term: short
+    maturity: mature
+    signals: 产品适合视觉呈现；客单价 $75 以上；受众在 Meta 上有规模。B2B 不因"按职位找到的人太少"直接判不做：可以宽定向、靠素材把对的人筛出来，按证据打分（b2b-demand-generation-fix-your-b2b-playbook/08 "targeting broad but having a super clear creative"）。定向只有四种：兴趣、类似受众（要有客户名单或转化数据）、互动受众（和自己主页、视频、表单互动过的人）、宽泛投放；不能直接选"某个群的成员"。群的用处是画像：群里的痛点、常提的工具和主页 → 选兴趣、写素材钩子。先宽后窄；Meta 平台上的再营销仍算这一行；TikTok、Pinterest 等其他平台广告归 display_video_ads（2026-12-14 范围）
+    cite: 'validate-scale-your-meta-ads/02、22、23（"start wide and then go narrow"）；plan-validate-and-scale-your-ppc-campaigns/16'
+    gate: 月预算 $2,000 以上才值得自己投（没有预算时 wait）
+    gate_basis: 课程  # 条件和出处见 references/channel_conditions.md
+    probe: Meta 广告资料库（免登录）查同行在不在投；预算是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  linkedin_ads:
+    name: LinkedIn 广告
+    en: LinkedIn ads
+    group: 付费
+    role: growth
+    term: short
+    maturity: mature
+    signals: 客户终身价值（LTV）约 $10,000 以上，低于约 $5,000 风险大（why-b2b-ads-fail-and-how-make-sure-yours-dont/01 "If it's below 5k, it starts to get dicey."）；受众可按职位、公司定向，规模 2–10 万（validate-scale-your-linkedin-ads/08），至少 300 人
+    cite: 'validate-scale-your-linkedin-ads'
+    gate: 月预算约 $5,000 起，并能撑 3–6 个月（没有预算时 wait；LTV 明显不够时 fail）
+    gate_basis: 课程  # 条件和出处见 references/channel_conditions.md
+    probe: 客单价、预算是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  email:   # 邮件订阅和通讯算品牌渠道（growth-strategy/26 "social media, PR, SEO, community, e-mail, newsletter"、"more than, for example, sales emails"）；销售邮件、外联邮件归 abm（增长）
+    name: 邮件订阅和通讯
+    en: Email newsletter
+    group: 自有和合作
+    role: brand
+    term: short
+    maturity: mature
+    signals: 有客户许可过的邮件名单；有欢迎序列和线索培育来承接；只算许可名单上的订阅和通讯，一对一的销售、外联邮件算定向开发；短信和 WhatsApp 群发同属许可名单渠道，算这一行，不另评，要事先明确同意（klaviyo/best-practices-for-text-message-compliance/01；美国营销短信见免费材料 TCPA 原文）（2026-12-14 范围）
+    cite: 'email-marketing-fundamentals；local_b2c_courses_1210/klaviyo；growth-strategy/26 把 e-mail、newsletter 列为品牌渠道（销售邮件除外）；growth-strategy 第 5d 课 Vet app 例子另把 Email 列为短期获客渠道'
+    gate: 不买名单；还没有许可名单时 wait（触发条件：有了第一批线索）
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: 许可名单是业主事实，不采；同行有没有通讯看官网订阅入口  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  reviews:
+    name: 评论和目录站
+    en: Review and directory sites
+    group: 自有和合作
+    role: growth
+    term: mid
+    maturity: mature
+    signals: AI 和 Google 在这个品类里最常引用哪些站；评分和近 30 天评论量跟竞品比；范围：通用评论站（Yelp、BBB、Trustpilot）、行业目录（施工 HomeStars、Houzz、Angi；养老 Caring.com、A Place for Mom；制造 Thomasnet、made-in-china.com；B2B 服务 Clutch、G2）、Nextdoor 商家资料和邻里推荐、行业协会和商会会员名录、认证名录，都算这一行；按线索付费的平台，付费部分要预算，在依据里单写（brightlocal/local-seo-handbook/20 "A roofer needs Angi and the BBB. A dentist needs Healthgrades."；brightlocal/review-handbook/06 讲 Nextdoor；brightlocal/local-seo-handbook/11 讲商会）；AI 回答本地服务问题时，Google 商家资料约占引用 28.6%、Yelp 约 9.5%（免费材料：BrightLocal 2026-11，见 research_more 第 2 节）（2026-12-14 范围）
+    cite: 'local_b2c_courses_1210/whitespark、brightlocal（citations 和评论手册）'
+    gate: 买家选之前会看评论站或目录站、能及时具体地请求评论时做；行业里没有对口的评论或目录平台时 fail
+    gate_basis: 课程  # 条件和出处见 references/channel_conditions.md
+    probe: Clutch、G2、Capterra、行业目录有没有这个服务品类的栏目、同行有几条评价；有没有客户可请评价是业主事实  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  partners:
+    name: 合作伙伴
+    en: Partners
+    group: 自有和合作
+    role: brand
+    term: long
+    maturity: mature
+    signals: 业务互补、不竞争；受众相同；有长期打算；有人维护关系；按成交付佣金的介绍人归 affiliate（2026-12-14 范围）
+    cite: 'partner-customer-marketing；growth-strategy/26 把 partnerships 列为品牌渠道'
+    gate: 有互补、不竞争、客户重合的伙伴时做；找不到时 wait
+    gate_basis: 课程  # 条件和出处见 references/channel_conditions.md
+    probe: 同行官网的合作伙伴页、行业协会的供应商名录，找互补不竞争的伙伴  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  referral:
+    name: 客户转介绍（线上推荐计划）
+    en: Client referrals (online referral program)
+    group: 自有和合作
+    role: growth
+    term: long
+    maturity: mature
+    signals: 指线上推荐计划（老客户专属链接或推荐码、完工后短信邮件消息请推荐、被推荐人落地页、GA4 能追踪），单纯口碑不算这一行（业主 2026-12-15 改名）；价值强；有忠实客户；客户基数够大；好解释；先算病毒系数；第三方按佣金推荐归 affiliate，不算这一行（2026-12-14 范围）
+    cite: 'growth-strategy/30（When to consider viral loops）'
+    gate: 要满足四个前提（价值强、基数够、成本低、好解释）；还没有客户时 wait（触发条件：有了第一批客户）
+    gate_basis: 课程  # 条件和出处见 references/channel_conditions.md
+    probe: 现有客户数是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  abm:
+    name: 定向开发（ABM：点名目标客户 + 一对一触达）
+    en: Account-based outreach (ABM)
+    group: 直接触达
+    role: growth
+    term: mid
+    maturity: mature
+    signals: 一对一的销售邮件、外联邮件算这里，不算 email；买家能点名到具体公司或业主；有第一方数据（老客户、询盘、活动名单、已输单）；有专人负责且业主或销售能亲自跟进；有能公开的案例或证明；目标账户池多大（外联没有最小受众，配广告时 LinkedIn 至少 300 个匹配联系人）
+    cite: 'abm-get-roi-6-weeks；use-ai-abm-list-building-and-outreach；build-all-bound-marketing-engine（见 references/abm.md）；适合谁：sales-marketing-leadership-and-25-revenue-gap/01（平均合同额约 5 万美元、能点名目标公司）、abm-roi-getting-started-and-seeing-results/01（先有产品市场匹配）'
+    gate: 买家是个人消费者（B2C）时 fail（sales-marketing-leadership-and-25-revenue-gap/01 "it doesn't work in a b2c context"）；还没有产品市场匹配时 wait（abm-roi-getting-started-and-seeing-results/01 "ABM is for companies that have found product market fit."）；没人专门负责、或没人能亲自跟进时 wait（abm-get-roi-6-weeks/01 "Second, is a lack of dedicated resources."）；平均合同额远低于约 5 万美元的只影响打分不当门槛（免费材料 userled：3 万美元以下很少回本）；触达由业主本人发出，我们只写名单和草稿（profile 红线：不私信、只到草稿）
+    gate_basis: 课程  # 条件和出处见 references/channel_conditions.md
+    probe: 专人跟进是业主事实，不采；目标账户名单可从公开名录列  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  shopping_ads:
+    name: 购物广告和 PMax
+    en: Shopping ads and Performance Max
+    group: 付费
+    role: growth
+    term: short
+    maturity: mature
+    models: [BE, CE]
+    signals: 有商品目录和商品数据（Merchant Center）；能在线下单；有转化追踪；PMax 要先有足够转化（课程讲 B2B：每周 30–50 个），不够先跑标准购物广告或搜索
+    cite: 'google-ads-experiments/07 "test Performance Max versus a standard Shopping campaign"；use-ai-max-and-pmax-b2b-without-losing-lead-quality/01 "Pmax is if you have enough data."；平台官方说法：Google Ads 帮助 doc_googleads-shopping-onboarding、doc_googleads-shopping-ads；免费材料：Aaron Young 购物广告和 PMax 设置'
+    gate: 不能在线下单、没有 Merchant Center 商品数据时 fail；装不上转化追踪或没有预算时 wait；转化不够时先不开 PMax（只影响做法，不当门槛）
+    gate_basis: 部分课程 + 平台官方说法（商品数据和 Merchant Center、转化追踪是 Google Ads 帮助的前提；PMax 要足够转化有课程依据）  # 条件和出处见 references/channel_conditions.md
+    probe: 能否在线下单、有无商品数据查官网  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  marketplace:
+    name: 电商平台（Amazon 等）
+    en: Marketplaces (Amazon etc.)
+    group: 付费
+    role: growth
+    term: short
+    maturity: mature
+    models: [BE, CE]
+    signals: 品类在平台上有搜索和销量；能承担平台佣金和站内广告；有库存和物流（FBA 或自发货）；做品牌备案要有注册商标或已申请（平台官方说法：Amazon Seller University）；要有人专门管、复杂度常被低估（growth-strategy/27 "underestimated in terms of complexity"）
+    cite: '课程依据不足（平台运营没有课）；growth-strategy/27 "not possible to really build a lot of momentum without also running Amazon ads"'
+    gate: 没有站内广告预算时 wait
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: 电商平台站内同类商品数和评价数（免登录）；站内广告预算是业主事实  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  influencer:
+    name: 达人和 UGC
+    en: Creators and UGC
+    group: 社媒
+    role: brand
+    term: mid
+    maturity: emerging
+    models: [BL, BE, CL, CE]
+    signals: 目标买家关注哪些达人；同类品牌有没有在用达人或买家自发内容
+    cite: 'b2b-gtm-strategy-get-10m-arr/08 "B2B influencer marketing is still very early"；电商达人课程依据不足'
+    gate: 能找到粉丝 5K–10 万、受众对口的达人并试三个月时做
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: YouTube、Instagram、TikTok 上粉丝 5K–10 万、受众对口的达人名单（公开主页）  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  b2b_platforms:
+    name: B2B 平台（阿里国际站等）
+    en: B2B marketplaces (Alibaba etc.)
+    group: 付费
+    role: growth
+    term: mid
+    maturity: mature
+    models: [BL, BE]  # 业主 2026-12-12：按简单 Claude 规则打开评分（先前暂停过）
+    signals: 同类工厂在平台上的店铺和询盘；平台上品类关键词的热度；年费和推广费
+    cite: '课程依据不足：外贸平台没有课，需另找来源'
+    gate: 卖实物、买家是海外批发或采购、同类供应商有活跃店铺时做；服务类、只做国内或零售不做；平台年费和推广费没定时 wait
+    gate_basis: Claude 规则（业主 2026-12-12：国际站用简单规则，不找课，不是优先）  # 条件和出处见 references/channel_conditions.md
+    probe: 平台上同类供应商数和询盘入口（免登录）；年费是业主事实  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  trade_shows:
+    name: 展会和行业刊物
+    en: Trade shows and industry publications
+    group: 自有和合作
+    role: brand
+    term: long
+    maturity: mature
+    models: [BL, BE]
+    digital: false     # 传统渠道（2026-12-15）：照常评，只作参考，不进推荐（课程没讲：业主规则（2026-12-15，只推荐数字渠道））
+    signals: 买家去哪些展会、看哪些行业刊物；同类工厂或服务商有没有参展；只出钱挂名、不摆摊的展会赞助归 sponsorship（2026-12-15 范围）
+    cite: 'build-optimized-b2b-content-funnels-ai/08 "These are the trade shows and conferences where your audience spends time"；plan-validate-and-scale-your-ppc-campaigns/10 "possibly goes to conventions or conferences"'
+    gate: 参展费和差旅没定时 wait
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: 行业展会官网的展商名录、时间地点；参展费是业主事实  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  xiaohongshu:
+    name: 小红书
+    en: RedNote (Xiaohongshu)
+    group: 中文渠道
+    role: brand
+    term: mid
+    maturity: emerging
+    signals: 目标买家里有没有说中文的群体（北美华人老板、华人房东）；公开搜索里有没有这类人发的经营类笔记；有没有做华人市场的同行在小红书获客；内容要用中文写；B2B 先定以线索为主还是声量为主，粉丝量不等于客户量（免费材料 woshipm）；要投聚光先认证企业号，企业号要工商资质；海外置业、投资移民等在禁投清单里（平台官方说法：种草学《客资实战》广审课）
+    cite: '课程依据不足：CXL 和已购课程都没有小红书课；按 growth-strategy/24 的"新渠道"一项研究；平台官方说法：种草学《客资实战新手必修课》zcx-4249-5620、5778（企业号、广审）'
+    gate: 目标买家里没有说中文的群体时 fail（growth-strategy/29 "the audience is too small"）；有迹象但没查实时 wait；只有"投聚光"受企业号资质和禁投行业限制：业务属禁投类别时只做自然笔记，不投放
+    gate_basis: 部分平台官方说法（企业号资质、禁投行业）；"没有说中文的群体就 fail"仍是 Claude 规则（待找课：Xiaohongshu overseas Chinese audience、RedNote for cross-border business）  # 条件和出处见 references/channel_conditions.md
+    probe: 小红书免登录能看到的同类笔记数和买家自述；看不到就跳过  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  wechat:
+    name: 微信（公众号、视频号、社群）
+    en: WeChat
+    group: 中文渠道
+    role: growth
+    term: mid
+    maturity: mature
+    signals: 目标买家里有没有说中文的群体；有没有华人商会、行业微信群；同行有没有用公众号或社群获客；进群和发内容都要业主本人；ToB 服务属"深度服务型"私域，看咨询转化和转介绍（免费材料 woshipm）；企业微信客户群最多 500 人、群发每天最多 1 条（平台官方说法：企业微信帮助中心）
+    cite: '课程依据不足：没有微信课；按 growth-strategy/24 的"新渠道"一项研究；平台官方说法：企业微信帮助中心 doc_wecom-*'
+    gate: 目标买家里没有说中文的群体时 fail（growth-strategy/29 "the audience is too small"）；有迹象但没查实时 wait
+    gate_basis: Claude 规则（待找课：WeChat for overseas Chinese、WeChat private domain B2B）；企业微信的功能限制只进 signals  # 条件和出处见 references/channel_conditions.md
+    probe: 搜狗微信搜索同类公众号文章；买家是否说中文看画像  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  borrowed:
+    name: 借势（播客、通讯、社区、活动）
+    en: Borrowed audiences (podcasts, newsletters, communities, events)
+    group: 自有和合作
+    role: brand
+    term: mid
+    maturity: mature
+    signals: 客户每周都会去的地方，并能说出负责人；不看规模，只看契合度和能不能进去；播客选已出至少 20 集、近一个半月内还在更新的（seo-link-building/09 "at least 20 episodes published"）；演讲、客座文章算这一行（seo-link-building/10 讲客座文章）；媒体的独立报道归 pr，自己办的活动和社群归 own_events（2026-12-14 范围）
+    cite: 'build-mental-availability-brands-and-zero-click-behaviour（Borrow, don''t build）'
+    gate: 只借买家常听的播客、通讯、社区和活动；不当可衡量渠道
+    gate_basis: 部分课程  # 条件和出处见 references/channel_conditions.md
+    probe: Apple Podcasts、Spotify 搜买家行业播客，协会官网的通讯和活动页，写出负责人姓名和受众  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  public_tenders:   # 2026-12-13 补（Frontop 测试记的缺口：机构买家靠公开招标采购，主获客入口进不了评分表）
+    name: 公开招标门户
+    en: Public tender portals
+    group: 直接触达
+    role: growth
+    term: mid
+    maturity: mature
+    models: [BL]
+    signals: 买家（政府、公共机构、大型业主）是否按规定公开招标采购这类服务；服务区域内近一季对口的招标数（个/季，代替人数当潜在触达：≥20 放 9–10，10–19 放 7–8，5–9 放 5–6，2–4 放 3–4，≤1 放 1–2，同原第 10 步 growth-channels type=tender 口径，见 references/collect_loops.md）；中标公告里同类公司多少；有没有投标资质（注册、保险、资格预审）和写标书的人手。只看公开招标；点名开发的名单归 abm
+    cite: '课程依据不足：没有公开招标课（Claude 规则，待找课：public procurement marketing、government tender business development）'
+    gate: 买家不走公开招标时 fail；有对口招标但还没有投标资质或资格预审时 wait（触发条件：拿到资质或进了供应商名录）；有资质、有人写标书时 pass
+    gate_basis: Claude 规则（待找课：public procurement marketing、government tender business development）  # 条件和出处见 references/channel_conditions.md
+    probe: 服务区域公开招标门户免登录能看到的列表页（标题、发布机构、截止日）近一季对口招标数和中标公告；资质和人手是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  # 2026-12-14 补 6 个（业主"补流程里需要检查的渠道"）：对照课程、Traction 19 渠道和 AI 引用补充调研查缺，
+  # 重复的并进现有渠道（写在各行 signals 的"2026-12-14 范围"里），查缺记录见 scratch_offload/channels_more_1214/report.md。
+  lsa:
+    added: "2026-12-14"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: Google 本地服务广告
+    en: Google Local Services Ads
+    group: 付费
+    role: growth
+    term: short
+    maturity: mature
+    signals: 有当面服务的地址或上门服务区，且服务品类和所在国家在 Google 本地服务广告的开放范围里（开放范围以 Google 官方页面为准，采不到写"判断"）；按线索付费，不按点击；排名看预算和出价、评论数和评分、响应速度；要过 Google 的资质审核（执照、保险、背景调查）；本地结果页顶部同行有没有本地服务广告
+    cite: 'brightlocal/academy-syllabus-login-required/04 "only pay when a real customer calls"；whitespark/local-search-ranking-factors-2026/01 "they dominate the top of the search results and steal a large share of clicks"'
+    gate: 没有当面服务地址或上门服务区时 fail（同 gbp）；品类或国家没开放本地服务广告时 fail；开放了但没有预算、或还过不了资质审核时 wait
+    gate_basis: 部分课程（按线索付费、排名因素有课程；品类和国家的开放范围是平台官方说法，本地没有文件，找课关键词：Local Services Ads eligible categories Canada、LSA verification requirements）  # 条件和出处见 references/channel_conditions.md
+    probe: Google 搜"品类词 + 城市"看结果页顶部有没有 Google Guaranteed 或 Google Screened 的本地服务广告；资质和预算是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  display_video_ads:
+    added: "2026-12-14"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: 展示、视频和其他平台广告
+    en: Display, video and other ad platforms
+    group: 付费
+    role: growth
+    term: short
+    maturity: mature
+    signals: 范围：Google 展示广告和再营销、YouTube 视频广告、TikTok 广告、Pinterest 广告、Quora 和 Reddit 广告；搜索广告（Google、Microsoft）归 google_ads，Meta、LinkedIn 广告各有一行。再营销要先有暖受众：网站每月独立访客约 5,000–10,000 以上才先做再营销，不直接打冷受众；展示广告点击便宜但流量质量低；TikTok、Snapchat 这类广告是短期渠道，来得快、掉得也快；其他平台在主力付费渠道跑通后当扩量加；流媒体电视（联网电视，如 Roku、Disney+ 的广告）走广告平台买、能追踪，算这一行，传统广播和有线电视归 offline_broadcast（2026-12-15 范围）
+    cite: 'growing-appsumo-80m-performance-marketing/04 "minimum of 5,000 to 10,000 uniques a month"、"I would go first to retargeting."、"it can also lead to a lot lower source of traffic"；ppc-marketing-era-ai-hyper-charged-or-overhyped/01 "TV advertising with either Roku or Disney"（流媒体电视）；growth-strategy/29 "Short-term channels include things like TikTok ads, Snapchat ads, or Meta ads."；plan-validate-and-scale-your-ppc-campaigns/29 "have you considered looking at Snapchat, TikTok, Reddit, Quora."；klaviyo/create-awareness-and-interest-in-your-brand/07（付费社媒：Meta、TikTok、Pinterest）'
+    gate: 没有广告预算时 wait；网站访客太少、没有暖受众时 wait（触发条件：月独立访客到约 5,000）；冷受众投放只在主力付费渠道（搜索或 Meta）跑通后做，没跑通时 wait
+    gate_basis: 部分课程（再营销先于冷受众和访客门槛：growing-appsumo-80m-performance-marketing/04；其他平台当扩量：plan-validate-and-scale-your-ppc-campaigns/29；TikTok、Pinterest 广告没有专门课，找课关键词：TikTok ads for local business、Pinterest ads lead generation）  # 条件和出处见 references/channel_conditions.md
+    probe: 网站月访客是业主事实（GA4），不采；Meta 广告资料库、Google 广告透明中心（免登录）看同行有没有投视频或展示广告  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  pr:
+    added: "2026-12-14"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: PR 和媒体报道
+    en: PR and media coverage
+    group: 自有和合作
+    role: brand
+    term: long
+    maturity: mature
+    signals: 范围：争取新闻和行业媒体的独立报道、专家评论、本地报纸评论文章（op-ed）、数据或故事型的数字 PR；去别人的播客、通讯、活动露面归 borrowed；付费软文和通稿不算报道。看：有没有可报道的新闻点（数据、项目、公益、人物）；同类服务商近一年有没有被本地或行业媒体报道；AI 回答这个品类时引用了哪些媒体（第 14 步基线或 F05a 采证）；有没有人能接受采访。AI 引用里第三方媒体占大头（免费材料：Muck Rack 称 earned media 约占 84%，通稿本身占比很小，见 scratch_offload/social_geo_1214/research_more.md 第 4 节）
+    cite: 'growth-strategy/26 把 PR 列为品牌渠道（"social media, PR, SEO, community, e-mail, newsletter"）；content-strategy-demand-generation/04 "Digital PR is totally underrated."；free-webinar-aeo-geo-best-practices-what-works-2026/01 "you have to double down on digital PR"；whitespark/local-search-ranking-factors-2026/01 "Consider doing op-eds for smaller local newspapers."'
+    gate: 没有任何可报道的新闻点、也没人能接受采访时 wait（触发条件：有了第一个可讲的项目、数据或活动）；不买通稿和付费软文
+    gate_basis: 部分课程（PR 是品牌渠道、数字 PR 被低估、AI 搜索要多做数字 PR 有课程；门槛"有新闻点、有人受访"课程没讲：Claude 规则（待找课），找课关键词：PR readiness small business、local media relations、when to start PR）  # 条件和出处见 references/channel_conditions.md
+    probe: Google 新闻搜"品类 + 城市"和同行名，看近一年谁被报道、是哪类媒体；AI 搜索页回答里引用的媒体（第 14 步已有就直接用）；受访人是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  own_events:
+    added: "2026-12-14"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: 自办活动和自建社群
+    en: Own events and community
+    group: 自有和合作
+    role: brand
+    term: mid
+    maturity: mature
+    digital: false     # 传统渠道（2026-12-15）：照常评，只作参考，不进推荐（课程没讲：业主规则（2026-12-15，只推荐数字渠道））
+    signals: 范围：自己办的开放日、参观日、讲座、工作坊、网络研讨会（可以和合作伙伴联办），以及自己建的客户群、线上社群；去别人的活动和社区露面归 borrowed，展会归 trade_shows，加入买家已有的 Facebook 群归 facebook_groups。看：买家做决定前要不要亲眼看、当面问（参观、试用、咨询）；有没有能讲半小时的主题和主讲人；同行办不办开放日、讲座、研讨会；自建社群要先有一批客户或订阅者
+    cite: 'build-brand-mental-availability-zero-click-behavior/02 "organizing your own events, running communities, being present in communities"；borrowed-attention-winning-pipeline-zero-click-environment/01 "you could be running your own events"；partner-customer-marketing/03（和伙伴联办研讨会）；klaviyo/retain-customers-long-term/06 "Bring your community together in both online and offline events."；growth-strategy/26 把 community 列为品牌渠道'
+    gate: 没人能主讲或主持、也没有场地或线上工具时 wait；自建社群部分在还没有客户或订阅者时只评活动部分（社群的触发条件：有了第一批客户）
+    gate_basis: 部分课程（自办活动和社群是借注意力、建品牌社区的做法有课程；"没人主讲就 wait"课程没讲：Claude 规则（待找课），找课关键词：event marketing small business ROI、open house lead generation、webinar for service business）  # 条件和出处见 references/channel_conditions.md
+    probe: 同行官网的活动页、Eventbrite 和 Facebook 活动页（免登录）里同类开放日、讲座的场次；主讲人和场地是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  affiliate:
+    added: "2026-12-14"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: 联盟和佣金推荐
+    en: Affiliate and commission referrals
+    group: 自有和合作
+    role: growth
+    term: mid
+    maturity: mature
+    signals: 范围：给第三方（内容站、达人、顾问、中介、介绍人）按成交付佣金的推荐，课程把它归付费循环；不付佣金的老客户转介绍归 referral，互补公司的长期合作归 partners，按线索付费的目录平台在 reviews 的依据里写。看：每单毛利撑不撑得起佣金；能不能追踪到是谁带来的（专属链接、代码或登记表）；行业里有没有现成按佣金推荐的人（安置顾问、采购代理、联盟网络）；同行有没有公开的联盟或推荐计划
+    cite: 'growth-strategy/25 "paid media, affiliates, distribution partners"；growing-appsumo-80m-performance-marketing/02 "we went from referral to affiliate marketing"；growing-appsumo-80m-performance-marketing/03 "the control that you have over the program"'
+    gate: 每单毛利撑不起佣金、或没法追踪来源时 fail；行业里找不到按佣金推荐的人、或佣金比例业主没定时 wait
+    gate_basis: 部分课程（联盟属付费循环、从转介绍走到联盟有课程；门槛"毛利撑得起、能追踪"课程没讲：Claude 规则（待找课），找课关键词：affiliate program for service business、referral fee B2B、affiliate commission margin）  # 条件和出处见 references/channel_conditions.md
+    probe: 同行官网有没有 affiliate、partner program、referral fee 页面；行业里按佣金推荐的中介（公开名录）；毛利和佣金比例是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  offline_ads:
+    added: "2026-12-14"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）。2026-12-15 收窄成直邮和传单（id 不变，旧业务 csv 里有这行），报纸杂志、广播电视、户外各拆一行
+    name: 直邮和传单
+    en: Direct mail and flyers
+    group: 线下
+    role: growth
+    term: short
+    maturity: mature
+    models: [CL, CE]   # B2B 给重点客户寄东西归 abm
+    digital: false     # 传统渠道（2026-12-15）：照常评，只作参考，不进推荐（课程没讲：业主规则（2026-12-15，只推荐数字渠道））
+    signals: 范围：寄到服务区域住户的直邮明信片、传单、门挂、优惠券册（合投的优惠券信封也算）；报纸杂志广告归 offline_print，户外和车身归 offline_outdoor（2026-12-15 范围）。看：买家是不是集中在能按邮编或街区覆盖的区域；能不能用专属电话、二维码或优惠码追踪回应（二维码还能把收到的人拉进短信或邮件名单）；印刷加投递要几周，赶不上急单；同行有没有发门挂、优惠券
+    cite: '课程依据不足（B2C 直邮和传单没有专门课）：email-marketing-fundamentals/01 "It takes weeks to get printed, maybe another week in the mail"（直邮周期长）；klaviyo/grow-your-mobile-messaging-strategy/02 "bridge the gap between physical touchpoints"（印刷物放二维码接到线上）；B2B 重点客户直邮在 abm：abm-get-roi-6-weeks/09 "high quality direct mail to key accounts"'
+    gate: 没有印刷和投递预算时 wait；专属电话、二维码、优惠码都用不了、没法追踪回应时 wait
+    gate_basis: Claude 规则（待找课：direct mail ROI local business、door hanger marketing、flyer distribution local business）  # 条件和出处见 references/channel_conditions.md
+    probe: 同行官网和社媒有没有晒门挂、明信片、优惠券；服务区域的合投优惠券册公开电子版里有没有同行；预算是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  # 2026-12-15 补 6 个传统（线下）渠道（业主：我们是数字营销代理，传统渠道照常评、只作参考、不进推荐；传统渠道要列全并拆开）。
+  # 课程对照见 scratch_offload/two_flows_1215/fill_A2_A4.md"传统渠道对照表"：课程对线下渠道只是顺带提到，没有门槛、成本和打分口径，gate_basis 一律 Claude 规则（待找课）。
+  offline_print:
+    added: "2026-12-15"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: 报纸、杂志和社区刊物
+    en: Newspapers, magazines and community print
+    group: 线下
+    role: growth
+    term: short
+    maturity: mature
+    models: [CL, CE]   # B2B 的行业刊物广告归 trade_shows
+    digital: false     # 传统渠道：照常评，只作参考，不进推荐（课程没讲：业主规则（2026-12-15，只推荐数字渠道））
+    signals: 范围：在本地报纸、杂志、社区刊物上买广告位，含本地中文报纸、华人黄页这类纸媒；争取报纸的独立报道和评论文章归 pr，网上目录（含网上黄页）归 reviews（2026-12-15 范围）。看：服务区域里买家读哪几份纸媒（年龄层、说中文的群体常读中文报纸和华人黄页）；能不能用专属电话、二维码、优惠码追踪回应；同行在这些纸媒上投不投、投多大版面；广告位按版面计价，篇幅有限，只能讲一件事
+    cite: '课程依据不足（没有纸媒广告课）：content-strategy-demand-generation/03 "a magazine spot or newspaper, limited by space"（纸媒付费位受篇幅限制）；b2b-demand-generation-fix-your-b2b-playbook/02 "do they read any trade magazines"（问买家读哪些刊物）；黄页在课程里只作网上目录：sg/yt_surfside_local_seo_course_2026/00 "Yellow Pages"'
+    gate: 服务区域里没有买家读的纸媒时 fail；有但没有预算、或专属电话、二维码、优惠码都用不了、没法追踪回应时 wait
+    gate_basis: Claude 规则（待找课：local newspaper advertising small business、community newspaper ad ROI、ethnic media advertising）  # 条件和出处见 references/channel_conditions.md
+    probe: 本地报纸、社区刊物、中文报纸和华人黄页的公开电子版里有没有同行广告，官网的广告刊例（media kit）和发行量；预算是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  offline_broadcast:
+    added: "2026-12-15"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: 广播和传统电视
+    en: Radio and broadcast TV
+    group: 线下
+    role: brand
+    term: mid
+    maturity: mature
+    models: [CL, CE]
+    digital: false     # 传统渠道：照常评，只作参考，不进推荐（课程没讲：业主规则（2026-12-15，只推荐数字渠道））
+    signals: 范围：本地电台、传统电视和有线电视的广告和节目冠名，含中文电台、中文电视台；流媒体电视（联网电视）走广告平台买、能追踪，归 display_video_ads（2026-12-15 范围）。看：服务区域里买家常听常看哪些台（说中文的群体看中文台）；课程把电视、广播列为品牌渠道，按认知和品牌搜索衡量，不按单条广告的转化；广播要靠反复播出才被记住；同行有没有在本地台投放或冠名
+    cite: '课程依据不足（没有广播电视广告课）：growth-strategy/26 "sales emails, loyalty programs, partnerships, influencers, TV, radio."（和社媒、PR、SEO 同列为品牌渠道）；design-content-strategy-ai-visibility/25 "frequency, the amount of time somebody hears a radio ad"（广播看频次）'
+    gate: 服务区域里没有买家常听常看的台时 fail；没有预算时 wait
+    gate_basis: Claude 规则（待找课：local radio advertising small business、broadcast TV advertising minimum budget、ethnic radio advertising）  # 条件和出处见 references/channel_conditions.md
+    probe: 本地电台、电视台（含中文台）官网的广告刊例、节目和听众介绍；同行有没有在节目里冠名或投放（官网、社媒公开提到的）；预算是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  offline_outdoor:
+    added: "2026-12-15"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: 户外、车身、招牌和店面
+    en: Outdoor, vehicle wraps, signage and storefront
+    group: 线下
+    role: brand
+    term: mid
+    maturity: mature
+    models: [CL, CE]
+    digital: false     # 传统渠道：照常评，只作参考，不进推荐（课程没讲：业主规则（2026-12-15，只推荐数字渠道））
+    signals: 范围：户外广告牌、公交和候车亭广告、自家车辆的车身广告、门店招牌和店面陈列、工地围挡牌（2026-12-15 范围）。看：买家是不是在固定路线、固定街区里能看到；已有的车辆、门店、工地能不能先用起来（不另要广告位预算）；招牌、车身、工服上的名称和 Google 商家资料一致，可以拍照放进商家资料；买家常说不清是在哪看到的，要加专属电话或二维码才分得出来
+    cite: '课程依据不足（没有户外广告课）：b2b-demand-generation-fix-your-b2b-playbook/09 "Is it their billboards that I saw last week"（买家记不清从哪看到）；whitespark/guides/06 "Capture branded work vehicles, uniforms, invoices, and marketing materials."（车身、工服拍进商家资料）'
+    gate: 没有自己的门店、车辆或工地，也没有广告位预算时 wait；只有自家车辆、门店、工地的，按这些现有位置评，不要求广告位预算
+    gate_basis: Claude 规则（待找课：out-of-home advertising local business、vehicle wrap marketing ROI、storefront signage lead generation）  # 条件和出处见 references/channel_conditions.md
+    probe: Google 街景、商家资料照片里同行的门店招牌、车身（免登录）；户外广告公司官网的公开刊例；车辆、门店、预算是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  sponsorship:
+    added: "2026-12-15"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: 赞助（社区活动、球队、展会）
+    en: Sponsorships (community events, teams, shows)
+    group: 线下
+    role: brand
+    term: mid
+    maturity: mature
+    digital: false     # 传统渠道：照常评，只作参考，不进推荐（课程没讲：业主规则（2026-12-15，只推荐数字渠道））
+    signals: 范围：出钱或出物换挂名，赞助社区活动、本地球队和学校活动、慈善活动、展会和行业会议（只挂名）；去别人的活动演讲、露面归 borrowed，在展会摆摊归 trade_shows，播客和通讯的赞助位归 borrowed（2026-12-15 范围）。看：买家常去哪些本地活动、家里孩子在哪些球队；赞助能换到什么（名字上横幅和官网、现场摆台、名单）；同行赞助了哪些；课程把赞助归品牌，按认知和品牌搜索衡量
+    cite: '课程依据不足（只提到、没讲门槛）：brand-strategy/04 "partnerships that you want to go and create, sponsorships, events"（品牌计划的战术之一）；build-brand-mental-availability-zero-click-behavior/06 "Communities, events, put sponsorship"；design-content-strategy-ai-visibility/22 "fall conference sponsorships"'
+    gate: 服务区域里找不到买家常去的活动或团体时 wait（触发条件：找到对口的活动）；赞助费没定时 wait
+    gate_basis: Claude 规则（待找课：sponsorship marketing small business、local event sponsorship ROI、youth sports sponsorship local business）  # 条件和出处见 references/channel_conditions.md
+    probe: 本地活动、球队、展会官网的赞助商名单里有没有同行，公开的赞助档位和价格；赞助费是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  networking:
+    added: "2026-12-15"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: 商会和线下人脉（商协会、BNI）
+    en: Chambers and local networking (associations, BNI)
+    group: 线下
+    role: brand
+    term: long
+    maturity: mature
+    digital: false     # 传统渠道：照常评，只作参考，不进推荐（课程没讲：业主规则（2026-12-15，只推荐数字渠道））
+    signals: 范围：加入商会、行业协会、华人商会、BNI 这类固定聚会的商家人脉组，定期参加聚会、认识能互相介绍客户的本地商家；商会和协会网上名录里的那条资料和链接归 reviews，长期互补合作归 partners（2026-12-15 范围）。看：买家或能介绍买家的人（地产经纪、装修公司、会计）是不是本地商家；服务区域有没有对口的商会、协会、BNI 分会，同行在不在会员名录里；有没有人能每月固定去；课程讲的是它带来链接、背书和关系，不是直接获客
+    cite: '课程依据不足（只提到、没讲门槛）：sg/yt_surfside_local_seo_course_2026/00 "business networking groups"（付费入会换背书和链接）；brightlocal/local-seo-handbook/11 "A link from a local chamber of commerce, for example"；content-strategy-demand-generation/13 "Think about networking versus promotion."（人脉是一对一建关系）'
+    gate: 没人能每月固定参加（业主或销售本人）时 wait；会费没定时 wait
+    gate_basis: Claude 规则（待找课：chamber of commerce membership ROI、BNI referral networking small business、local business networking lead generation）  # 条件和出处见 references/channel_conditions.md
+    probe: 服务区域商会、协会、华人商会、BNI 分会官网的会员名录里同行数、聚会频率和会费（公开页）；谁去参加是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断
+  cold_outreach:
+    added: "2026-12-15"   # 后补渠道：旧 csv 没有这行只提示、不判失败（向后兼容）
+    name: 电话陌拜和上门拜访
+    en: Cold calling and door-to-door
+    group: 线下
+    role: growth
+    term: short
+    maturity: mature
+    digital: false     # 传统渠道：照常评，只作参考，不进推荐（课程没讲：业主规则（2026-12-15，只推荐数字渠道））
+    signals: 范围：按区域或名录逐个打电话、逐户或逐店上门，不事先点名具体客户；B2B 一对一的点名开发（选定目标公司、多次触达）仍归 abm（2026-12-15 范围）。看：一单的毛利撑不撑得起人工时间；买家是不是集中在能上门的街区或商圈（如新楼盘、老旧社区、工业区）；给个人消费者打电话要先查谢绝来电名单（加拿大、美国都有全国名单），上门要看当地有没有限制；同行有没有这样做、评论里买家怎么说；电话和上门由业主或销售本人做，我们只写名单和话术草稿（红线：只到草稿）
+    cite: '课程没讲：Claude 规则（待找课）。全部课程和免费材料里没找到电话陌拜、上门拜访（见 scratch_offload/two_flows_1215/fill_A2_A4.md 传统渠道对照表）'
+    gate: 没人能亲自打电话或上门时 wait；给个人消费者打电话却查不了谢绝来电名单时 wait；当地禁止或限制上门推销时只评电话部分
+    gate_basis: Claude 规则（待找课：cold calling B2B small business、door to door sales local service、outbound sales prospecting calls）  # 条件和出处见 references/channel_conditions.md
+    probe: 评论站和社区论坛里买家对同类上门推销、电话推销的评价（公开页）；谢绝来电名单的官方说明页；人手是业主事实，不采  # 采证开关打开时（默认）缺数先按这里用 ego lite 只读采，采不到再判断

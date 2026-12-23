@@ -1,0 +1,31 @@
+run_id,skill,step_id,slug,lesson_no,quote,source_type,inferred
+20261223-1735-growth-chain,growth-chain,1,map-measure-and-prepare-workflows-ai,05,"Every workflow starts with a trigger.",page,no
+20261223-1737-growth-feasibility,growth-feasibility,F01,growth-strategy,24,We're not going to prioritize anything yet.,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F02,growth-strategy,24,"similar size, target audience, pricing, purchase journey",course,no
+20261223-1737-growth-feasibility,growth-feasibility,F02,growth-strategy,24,emerging channels can be a lot cheaper,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F03,growth-strategy,24,a new channel is not a loop,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F03,growth-strategy,26,prioritize them separately and work on them separately,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F04,growth-strategy,29,Either the costs are too high or the audience is too small.,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F05,growth-strategy,27,"the more evidence there is, the higher we score it.",course,no
+20261223-1737-growth-feasibility,growth-feasibility,F05,growth-strategy,27,"for bigger channels with high competition, we tend to score it as a lot lower",course,no
+20261223-1737-growth-feasibility,growth-feasibility,F05,validate-scale-your-linkedin-ads,08,"between about 20,000 to 100,000, you're doing great",course,no
+20261223-1737-growth-feasibility,growth-feasibility,F07,growth-strategy,27,"strategically test one or two channels, then per quarter",course,no
+20261223-1737-growth-feasibility,growth-feasibility,F07a,cro-and-experimentation,04,less important that we're right about those rankings than we're consistent,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F08,growth-strategy,27,about three to four on the acquisition side eventually,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F08,growth-strategy,29,"As a startup, you’ll likely lean more on short-term experiments",course,no
+20261223-1737-growth-feasibility,growth-feasibility,F08,growth-strategy,27,A channel isn't an individual part.,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F08a,growth-strategy,25,A growth loop basically has four steps.,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F08a,growth-strategy,25,measure performance on a near-individual level,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F08a,growth-strategy,30,It isn't relevant for every single business,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F09,growth-strategy,28,what is the expected cost of acquisition?,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F09,growth-strategy,29,"Time is money, too.",course,no
+20261223-1737-growth-feasibility,growth-feasibility,F09,growth-strategy,29,back-of-the-napkin math is often enough,course,no
+20261223-1737-growth-feasibility,growth-feasibility,F09,-,-,LTV:CAC 3 比 1 课程没讲：Claude 规则（待找课）,missing,no
+20261224-0117-growth-feasibility,growth-feasibility,F04,abm-get-roi-6-weeks,01,"Second, is a lack of dedicated resources.",course,no
+20261224-0117-growth-feasibility,growth-feasibility,F08,abm-get-roi-6-weeks,02,it's likely better to start with Pipeline or customers,course,no
+20261224-0117-growth-feasibility,growth-feasibility,F08,abm-get-roi-6-weeks,06,start ad programming one to two weeks before you start outbound,course,no
+20261224-0117-growth-feasibility,growth-feasibility,F08,abm-get-roi-6-weeks,09,Prove the concept and then invest in the right tooling to scale it.,course,no
+20261224-0117-growth-feasibility,growth-feasibility,F09,abm-get-roi-6-weeks,10,there is an exponentially higher likelihood that they already know you exist,course,no
+20261224-0117-growth-feasibility,growth-feasibility,F09,build-all-bound-marketing-engine,08,Standard cold outbound yields a 3% reply rate,page,no
+20261224-0117-growth-feasibility,growth-feasibility,F09b,build-all-bound-marketing-engine,15,Does it avoid asking for a meeting too early?,page,no
+20261224-0117-growth-feasibility,growth-feasibility,F09,-,-,熟账户回复率 12% 课程没讲：Claude 规则（待找课）,missing,no

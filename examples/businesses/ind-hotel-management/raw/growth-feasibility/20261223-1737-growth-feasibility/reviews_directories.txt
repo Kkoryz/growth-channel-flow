@@ -1,0 +1,6 @@
+采集 2026-12-23，WebFetch / WebSearch 只读公开页
+https://hoteltechreport.com/news/hotel-revenue-management-services ：编辑整理的"9 家酒店收益管理服务和顾问"（Catala、Premiere Advisory、Revenue Matters、Xotels、Taktikon、Strategic Solution Partners、Epic Revenue Consultants、Prosper Hotels、Cayuga），更新 2026-11-30，顾问没有评分和评论数；软件有评分（Revolution Plus 223 条评论）。
+https://hoteltechreport.com/news/hotel-revenue-management-consultants ：另一篇顾问名单。
+https://www.bbb.org/ca/category/hotel-management ：加拿大 BBB "hotel management" 分类 27 家（含连锁酒店、学校），只有 BBB 字母评级，没有评论数。
+https://clutch.co/agencies/digital-marketing/hospitality-industry?page=17 ：Clutch 有"酒店和休闲行业数字营销代理"分类，上百页，加拿大的不多（Praxis 多伦多 11 条评论）。
+要点：有对口的目录和名单（HotelTechReport 顾问名单、Clutch 行业分类、BBB），但买家选服务商前会不会看这些站没有原话证据；HotelTechReport 是酒店人选软件的常用站（去处地图仅LLM）。

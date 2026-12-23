@@ -1,0 +1,4 @@
+采集 2026-12-23，WebFetch 只读公开页
+https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=ca&q=hotel%20revenue%20management%20services
+自动补全（gl=ca）10 条：hotel revenue management services / ... services london / hotel revenue management companies / ... companies in india / ... in noida / ... in pune / ... companies in usa / hospitality revenue management companies / hospitality revenue management solutions / top hotel revenue management companies
+要点：有"找服务商"意图的补全（companies、services、top ... companies），没有加拿大地名补全。

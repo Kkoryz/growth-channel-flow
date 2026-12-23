@@ -1,0 +1,5 @@
+采集 2026-12-23，WebSearch（不直接打开 facebook.com）
+"site:facebook.com/groups motel owners"：没有返回 facebook.com/groups 结果。
+https://hotelminder.com/ten-tips-to-better-manage-your-hotel-facebook-page ：文末邀请读者进 Facebook 群 "Sales and Marketing for Independent Hotel Owners & Managers"（服务商 HotelMinder 自己的群），成员数未取到。
+"motel owners Facebook group Canada"：没有找到加拿大汽车旅馆业主群。
+要点：群存在的旁证只有去处地图 E8 和一个服务商自建群，规模和群规看不到（要登录）。
