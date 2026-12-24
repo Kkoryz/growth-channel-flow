@@ -90,7 +90,7 @@ Google 商家资料在可行性量表里是增长渠道，评论和目录站也�
 
 - 高于、达标、低于各做什么；结论写下一步：`advanced-experimentation-masterclass/05 "Are you going to iterate? Are you going to implement"`；两次才算赢：`experimentation-led-gtm/03 "hit success twice before you declare a win"`。
 - 测试期不在动态措辞上小修小补：`growth-strategy/28 "Don't get caught in optimization phase"`。
-- 先导指标明显不行就停：`b2b-experimentation-overlooked-growth-lever/01 "also pull the plug"`。
+- 先导指标明显不行时不一定停，先退一步做大改再测（`growth-strategy/28 "really take a step back and make major improvements"`），大改后仍明显不行才停：`b2b-experimentation-overlooked-growth-lever/01 "also pull the plug"`。
 - 低于目标时先换"统一目录站名称地址电话"这一招再看（课程没讲：Claude 规则（待找课），找课关键词：GBP not ranking next steps; local pack troubleshooting）。
 
 ### 12. 风险和红线（课程）

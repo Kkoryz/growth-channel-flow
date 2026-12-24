@@ -145,7 +145,7 @@ AI 搜索在可行性量表里算品牌渠道（`rubric.yaml` 的 `geo.role: bra
 
 - 品牌渠道边做边调，不因前几个月没询价就停：`brand-strategy/04 "test, learn and adjust your plan along the way"`。砍掉低回报的、留有效的：`design-content-strategy-ai-visibility/33 "Eliminate low-ROI activities"`（页面）。
 - 一次测量定不了渠道生死：`growth-strategy/29 "One test doesn't determine whether a channel works for you."`。
-- **想法清单**（第一招不灵换哪招）：①补缺页 → ②改档案和第三方更正 → ③被收录 → ④替换来源 → ⑤数据或访谈型内容。先小投入、少变体。顺序按第 7 节三招和课程的难易说法排，课程没讲：Claude 规则（待找课），找课关键词：AEO tactic prioritization small business。
+- **想法清单**（第一招不灵换哪招）：①补缺页 → ②改档案和第三方更正 → ③被收录 → ④替换来源 → ⑤数据或访谈型内容。把各方面都列进去、测期内都试到（`growth-strategy/28 "you've really tried all the different areas"`）。顺序按第 7 节三招和课程的难易说法排，课程没讲：Claude 规则（待找课），找课关键词：AEO tactic prioritization small business。
 
 ## 12. 风险和红线（部分课程）
 

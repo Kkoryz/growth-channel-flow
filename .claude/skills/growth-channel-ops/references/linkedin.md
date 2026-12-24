@@ -180,7 +180,7 @@ LinkedIn 在可行性量表里是增长渠道（role: growth），X 是品牌渠
 | 先导指标明显不行 | 停：`b2b-experimentation-overlooked-growth-lever/01 "also pull the plug"` |
 
 - 结论写下一步：`advanced-experimentation-masterclass/05 "Are you going to iterate? Are you going to implement"`；一次测试定不了生死：`growth-strategy/29 "One test doesn't determine whether a channel works for you."`。
-- **怎么测**（想法清单，先小投入、少变体）：先测差别大的再收窄：`experimentation-led-gtm/03 "begin with really big swings, really crazy. Different crowd."`。想法按顺序：① 换格式（图文 → 轮播 → 视频）② 换支柱 ③ 换人群名单 ④ 换出面人（高管 vs 业务人员，高管常常更好：`improve-ad-efficiency-linkedin-thought-leader-ads/15 "executives often outperform higher-scoring contributors"`）⑤ 评论占比加大。其中 ①②③⑤ 的顺序来自卡片 `li-format-mix`、`li-content-pillars-offer`、`li-icp-offer-lists`，顺序本身课程没讲：Claude 规则（待找课），找课关键词：LinkedIn content testing order; social media experiment backlog。
+- **怎么测**（想法清单，把各方面都列进去、测期内都试到（`growth-strategy/28 "you've really tried all the different areas"`））：先测差别大的再收窄：`experimentation-led-gtm/03 "begin with really big swings, really crazy. Different crowd."`。想法按顺序：① 换格式（图文 → 轮播 → 视频）② 换支柱 ③ 换人群名单 ④ 换出面人（高管 vs 业务人员，高管常常更好：`improve-ad-efficiency-linkedin-thought-leader-ads/15 "executives often outperform higher-scoring contributors"`）⑤ 评论占比加大。其中 ①②③⑤ 的顺序来自卡片 `li-format-mix`、`li-content-pillars-offer`、`li-icp-offer-lists`，顺序本身课程没讲：Claude 规则（待找课），找课关键词：LinkedIn content testing order; social media experiment backlog。
 - 测试期不在措辞上小修小补：`growth-strategy/28 "Don't get caught in optimization phase"`。
 - 单项停止（业主流程，课程没讲整渠道停线）：通过率 <20% 停发请求；三次没回停私信；账号出现验证、限制或警告立即停整轮，交给业主（KB 卡片 `li-owner-browser-pace`、`conflict-followup-stop`）。整个渠道什么时候砍，课程没给标准：Claude 规则（待找课），找课关键词：when to stop a LinkedIn organic campaign; social channel kill criteria；暂以第 3 个月复查为准。
 

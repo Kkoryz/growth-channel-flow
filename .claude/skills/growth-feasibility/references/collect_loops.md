@@ -49,7 +49,7 @@ await import("file:///<仓库根目录>/.claude/skills/growth-voc/ego/harvest.mj
 
 - **LinkedIn、Facebook 一律不直接打开**：浏览器里可能是业主已登录的会话，打开看到的就不是公开视图。只读 Google 搜索结果里的公开摘要（人数、成员数、发帖时间、帖子标题）；证据网址记 Google 结果里的 linkedin.com / facebook.com 原网址，并注明"（搜索摘要）"。要进群、要登录才看得到的写 owner_queue（login），不阻塞。
 - YouTube 搜索页和 Google 自动补全是公开页，直接读；页面若显示已登录账号信息，只存视频条目文字，不存账号区。
-- AI 搜索免登录抽查（第 14 步还没跑时给 GEO 一行打分用）：复用 `../growth-geo/ego/baseline.mjs` 的免登录平台写法，3–5 题、每题 1 次，只记点没点名服务商、引用了哪些站；要登录的平台不问。
+- AI 搜索免登录抽查（第 14 步还没跑时给 GEO 一行打分用）：复用 `../growth-geo/ego/baseline.mjs` 的免登录平台写法，先列 5–10 个买家问题（课程：`sg/yt_udacity_geo_course_2h/00 "first create a list of five to 10 questions"`），每题 1 次（课程没讲：Claude 规则（待找课）），只记点没点名服务商、引用了哪些站；要登录的平台不问。
 - 脚本每页读完跳 `about:blank`，轮末关掉标签页；碰到验证码（`blocked`）就停掉该站本轮的其余页面，记 decisions，换来源或换天再搜，不绕。
 - 全部读完后单独跑一次收尾：`const task = await taskSpace(<id>); await task.finish({ keep: [] });`。不要 Stop-Process。
 - raw 只存文字。以前 growth-channels 跑过的 `raw/growth-channels/<run_id>/` 照样可以当证据复用（网址能在 raw 里找到就算采证）。

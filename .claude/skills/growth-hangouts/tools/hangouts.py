@@ -10,6 +10,8 @@
   evidence.csv         eid,persona,q,hangout,quote,url,speaker,kind,date
   hangout_map.md       "## 去处地图" 下一张表，表头含 去处、类型、画像、触发、认知阶段、证据档、证据、规模、免登录可见、我们在不在
 persona 列写画像编号（"画像 1"），和 questions.md 的小标题对得上。
+地图"类型"列以课程三个桶之一开头：社群 / 内容 / 活动（可加细分，如"社群：人""内容：搜索"）；
+front matter created 早于 2026-12-25 的旧地图还认旧的"搜索""人"两类，只出提示。
 --intake 给了就核对：intake 里每个画像在 questions.md 都有一节。
 检查不过退出码 1。
 """
@@ -23,7 +25,9 @@ QS = [f"Q{i}" for i in range(1, 12)]
 STATUS = ("印证", "部分印证", "仅LLM")
 SPEAKER = ("买家本人", "不明", "卖方", "媒体")
 KIND = ("做过", "习惯", "观点", "假设")
-TYPES = ("社群", "内容", "活动", "搜索", "人")
+TYPES = ("社群", "内容", "活动")   # b2b-gtm-strategy-get-10m-arr/03 三个桶
+OLD_TYPES = ("搜索", "人")   # 2026-12-25 前的五类里多出的两类，旧地图只提示
+TYPES_FROM = "2026-12-25"
 MODELS = ("claude", "astra")
 HYP = "hid,persona,q,model,answer,hangout,status,eids".split(",")
 EVI = "eid,persona,q,hangout,quote,url,speaker,kind,date".split(",")
@@ -123,6 +127,8 @@ def check(d, intake=None):
         bad.append("缺 hangout_map.md")
     else:
         mtext = mp.read_text(encoding="utf-8")
+        cm = re.search(r"^created:\s*(\S+)", mtext, re.M)
+        created = cm.group(1)[:10] if cm else ""
         if not re.match(r"---\s*\n(?:.*\n)*?run_id:\s*\S+", mtext):
             bad.append("hangout_map.md 开头要有 front matter，含 run_id")
         sec = re.search(r"^## 去处地图\s*$(.*?)(?=^## |\Z)", mtext, re.M | re.S)
@@ -136,8 +142,12 @@ def check(d, intake=None):
             for r in rows:
                 g = lambda c: r[col[c]] if col[c] < len(r) else ""
                 name = g("去处")
-                if g("类型") not in TYPES:
-                    bad.append(f"地图 {name} 类型要是 {'/'.join(TYPES)}")
+                if not g("类型").startswith(TYPES):
+                    msg = f"地图 {name} 类型要以 {'/'.join(TYPES)} 开头（可写细分，如 社群：人）"
+                    if g("类型") in OLD_TYPES and created and created < TYPES_FROM:
+                        print(f"  提示：{msg}（{TYPES_FROM} 前建的地图，重跑时改）")
+                    else:
+                        bad.append(msg)
                 if g("证据档") not in STATUS:
                     bad.append(f"地图 {name} 证据档要是 {'/'.join(STATUS)}")
                 if g("证据档") == "仅LLM":
@@ -184,6 +194,13 @@ def selftest():
         (d / "evidence.csv").write_text(evi, encoding="utf-8")
         (d / "hangout_map.md").write_text(mp.replace("| p9 |", "| p9 |", 1).rsplit("\n", 2)[0] + "\n", encoding="utf-8")
         assert any("10–20" in b for b in check(d))
+        (d / "hangout_map.md").write_text(mp.replace("| p1 | 社群 |", "| p1 | 内容：搜索 |"), encoding="utf-8")
+        assert check(d) == [], check(d)
+        (d / "hangout_map.md").write_text(mp.replace("| p1 | 社群 |", "| p1 | 搜索 |"), encoding="utf-8")
+        assert any("三" in b or "社群/内容/活动" in b for b in check(d)), check(d)
+        (d / "hangout_map.md").write_text(mp.replace("| p1 | 社群 |", "| p1 | 搜索 |").replace("run_id:", "created: 2026-12-23\nrun_id:"), encoding="utf-8")
+        assert check(d) == [], check(d)   # 旧地图的旧类型只提示
+        (d / "hangout_map.md").write_text(mp, encoding="utf-8")
         (d / "questions.md").write_text(qmd.replace("| Q11 |", "| Q12 |"), encoding="utf-8")
         assert any("缺 Q11" in b for b in check(d))
     print("selftest ok")

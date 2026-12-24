@@ -10,7 +10,8 @@
   1 渠道合法：在 channel_feasibility.csv 里且是本季测试 / 下季候选，或 front matter owner_requested: true；本季测试必须 depth: full
   2 小节齐全：full 要 15 节（## 1. 结论和角色 … ## 15. 第一批交付），light（下季候选轻量版）要第 1、2、10、11 节
   3 字段：role 和 csv 一致；full 按 rubric test_plan.fields（增长）或 brand_plan.fields（品牌）逐个写成 **字段**；light 要 **目标**、**触发条件**
-  4 和第 10 步一致：第 1 节有 {.score} 表，该渠道三个计分项、总分、结论、资源参考分和 csv 逐字相同（旧版四项 csv 按旧列序）；SEO、AI 搜索第 1 节写了"复核"
+  4 和第 10 步一致：第 1 节有 {.score} 表，该渠道三个计分项、总分、结论、资源参考分和 csv 逐字相同（旧版四项 csv 按旧列序；
+    2026-12-24 起品牌渠道另评不打分，品牌行是 渠道 / 买家每周在 / 进得去 / 结论）；SEO、AI 搜索第 1 节写了"复核"
   5 每节有出处：每节有反引号课程出处或"课程没讲"；全文引语过 quote_check
   6 不是模板：第 4 节表格第一列每个对象都能在上游产出或 raw 里找到（full 至少 5 个）；第 6 节每行挂 T/E/F 编号；第 5 节每行挂 F 编号或"待业主给"
   7 客户版：去掉 front matter、"## 给业主的说明"、〔依据：…〕后没有内部说法、课程说法、推断/猜测、金额（profile 价格短语除外）；
@@ -178,7 +179,11 @@ def check(root, biz, cid, agency=None):
                 if r and r[0] == row.get("channel"):
                     got = r
     if row:
-        if "resource_gap" in row:   # 三项 /30（业主 2026-12-21）：渠道 / 相关度 / 竞争能力 / 潜在触达 / 总分 / 结论 / 资源匹配（参考）
+        if "fit" in row and role == "brand":   # 2026-12-24 起品牌另评：渠道 / 买家每周在 / 进得去 / 结论
+            exp = [row["fit"], row["access"]]
+            ok = got and got[1:3] == exp and len(got) >= 4 and got[3].startswith(verdict)
+            exp_show = exp + [verdict]
+        elif "resource_gap" in row:   # 三项 /30（业主 2026-12-21）：渠道 / 相关度 / 竞争能力 / 潜在触达 / 总分 / 结论 / 资源匹配（参考）
             exp = [row[k] for k in ("relevance", "compete", "reach", "total")]
             ok = got and got[1:5] == exp and len(got) >= 7 and got[5].startswith(verdict) and got[6].startswith(row["resources"])
             exp_show = exp + [verdict, row["resources"]]

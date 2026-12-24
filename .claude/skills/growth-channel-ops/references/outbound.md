@@ -124,9 +124,9 @@ basis_affiliate: [课程, 部分课程, 部分课程, 部分课程, 部分课程
 - **结果怎么处理**写成表：高于、达标、低于各做什么：`fix-abm-measurement-funnel-attribution-and-outcome-modeling/06 "if the metrics are above target, at target, or below target"`。高于 = 加第 2 个细分，再测一轮；达标 = 再测一批；低于 = 先查名单还是信息（见下）。
 - 同一结果两次才算赢：`experimentation-led-gtm/03 "hit success twice before you declare a win"`；一次测试定不了生死：`growth-strategy/29 "One test doesn't determine whether a channel works for you."`。
 - 低于线时先换信息，再换名单：回复率低先换钩子（课程里钩子可以先在内容上测：`find-right-topics-get-higher-outbound-reply-rates/01 "a hook is a hook"`），名单里回复集中在哪个职位就收窄到哪个；改大处，不在末端调小参数：`experimentation-led-gtm/18 "We want to make big changes first"`。
-- 先导指标明显不行就停：`b2b-experimentation-overlooked-growth-lever/01 "also pull the plug"`；不要只看回复率，它会烧市场、伤名声：`find-right-topics-get-higher-outbound-reply-rates/01 "Reply rate is a trap, burns through your market, creates reputation damage."`。
+- 先导指标明显不行时不一定停，先退一步做大改再测（`growth-strategy/28 "really take a step back and make major improvements"`），大改后仍明显不行才停：`b2b-experimentation-overlooked-growth-lever/01 "also pull the plug"`；不要只看回复率，它会烧市场、伤名声：`find-right-topics-get-higher-outbound-reply-rates/01 "Reply rate is a trap, burns through your market, creates reputation damage."`。
 - 平台警告、限制、连接通过率持续偏低（业主流程规定低于 20% 就停）立刻停（业主规则，KB 卡片 li-owner-invite-guardrails，40/100/20% 是业主流程设定，不是平台公布的限额）。
-- **怎么测**想法清单：第一招不灵换哪招：换细分 → 换钩子 → 换触点组合（邮件加 LinkedIn 评论）→ 已输单再激活。先小投入、少变体；课程里的整体节奏是每季度回顾一次（第 8 节出处）。
+- **怎么测**想法清单：第一招不灵换哪招：换细分 → 换钩子 → 换触点组合（邮件加 LinkedIn 评论）→ 已输单再激活。把各方面都列进去、测期内都试到（`growth-strategy/28 "you've really tried all the different areas"`）；课程里的整体节奏是每季度回顾一次（第 8 节出处）。
 
 ### 12. 风险和红线（部分课程）
 
@@ -366,7 +366,7 @@ basis_affiliate: [课程, 部分课程, 部分课程, 部分课程, 部分课程
 - **结果怎么处理**：伙伴做不到固定沟通、做不到承诺、乱发销售的，停这个伙伴换下一个（第 4 节"避开的"出处）；联合活动数据互通不了的，先改成只做内容类合作；有反响的活动换形式复用；每季分四桶复盘（第 8 节出处）。
 - 一次活动定不了伙伴的去留：`growth-strategy/29 "One test doesn't determine whether a channel works for you."`。
 - 先从问题开始，再探索机会：`align-sales-marketing-and-leadership-b2b/10 "Solve problems first, then explore opportunities."`（已有的漏斗问题先修，找新伙伴是机会）。
-- **怎么做**想法清单：第一招不灵换哪招：换伙伴类型（内容 → 活动 → 分成）→ 换活动形式 → 换伙伴大小。先小投入。
+- **怎么做**想法清单：第一招不灵换哪招：换伙伴类型（内容 → 活动 → 分成）→ 换活动形式 → 换伙伴大小。把各方面都列进去、测期内都试到（`growth-strategy/28 "you've really tried all the different areas"`）。
 
 ### 12. 风险和红线（部分课程）
 

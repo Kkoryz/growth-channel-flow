@@ -137,7 +137,7 @@
 - 品牌渠道是否另外评：**是，课程要求分开、用不同流程和不同优先级框架**。但课程**没有给出品牌渠道的具体评分方法**。
   - 引语："I'm definitely not the right expert to tell you how to do that" （`GS/28`，讲师明确说测试品牌渠道不是她的专长，本流程只管增长渠道）
   - 引语："you're probably not scoring them in this sense" （`GS/27`，指线性/品牌渠道不按这个四因子评）
-  - 2026-12-12 落地（业主"b类按课程来"）：测试卡只用于增长渠道（`growth-strategy/28 "this is purely for the growth channels you want to try out"`）；品牌表入选的渠道改写品牌衡量方案（rubric `brand_plan`）。品牌表排序仍用四因子、只在表内比：课程说要另一套框架（`growth-strategy/26 "a different prioritization framework"`）但没给，而它的认知渠道示例表（DECK 第 486 页）也是单独一张表打同样四因子，所以沿用，标 Claude 规则（待找课）。
+  - 2026-12-12 落地（业主"b类按课程来"）：测试卡只用于增长渠道（`growth-strategy/28 "this is purely for the growth channels you want to try out"`）；品牌表入选的渠道改写品牌衡量方案（rubric `brand_plan`）。品牌表排序仍用四因子、只在表内比：课程说要另一套框架（`growth-strategy/26 "a different prioritization framework"`）但没给，而它的认知渠道示例表（DECK 第 486 页）也是单独一张表打同样四因子，所以沿用，标 Claude 规则（待找课）。2026-12-24 改（业主：和课程不一样的按课程改）：品牌渠道不再打四因子，改按品牌注意力课的选法另评：买家每周在、说得出谁管（进得去）、不看规模、选一个主场（`build-brand-mental-availability-zero-click-behavior/08 "pick where your ICP shows up weekly, and you can name the owner."`（页面）；SKILL F04）。
   - 品牌渠道怎么衡量（全库能找到的）：认知、互动、品牌搜索随时间的变化，最好和竞品搜索对比（`growth-strategy/02 "brand search over time, maybe in comparison to competitor search"`）；每项策略要有明确指标，渠道动作前后做对比（`brand-strategy/04 "before we do an effort in a specific channel versus after"`）；达人这类品牌动作看品牌搜索的峰值和自报来源（`b2b-gtm-strategy-get-10m-arr/08 "We also track spikes in brand searches."`）。品牌渠道测多久、何时定去留：全库没讲。
   - 由此可知：四因子打分表和测试框架都是**增长渠道**用的。但 Vet app 例子 B 又把 Instagram、PR、Influencers 之类"认知渠道"用同一四因子表打了分（见 2.3），说明课程自己也有"认知向渠道用四因子打分"的做法，与上面的"分开评"存在张力。这点要在设计时明确：（推断）品牌渠道另给一张表，增长渠道另一张表，各自表内排序，不跨表比。
 

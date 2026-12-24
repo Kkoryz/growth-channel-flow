@@ -1,7 +1,7 @@
 # 第 10 步口径（2026-12-13 由原第 18 步挪来，并吸收原第 10 步 growth-channels）。方法全部来自课程，每项的 cite 写出处（课程目录/课号 + 逐字开头）；
 # 课程只给了因子、没给数值的地方，在 SKILL.md 里标"课程没讲：Claude 规则（待找课）"。课程笔记原文在 references/：framework（Growth Strategy）、search、paid、social_owned、abm（定向开发）、video（视频）、measurement（衡量和归因）、experiment_sales（实验设计和线索交接）。
 
-factors:            # growth-strategy/27：四个因子，各打 1.0–10.0 分（一位小数，刻度业主定），都是分越高越好。scored: true 的三项相加是总分（满分 30），按它排名；
+factors:            # growth-strategy/27：四个因子，只给增长渠道打（品牌渠道另评，见 brand_eval），各打 1.0–10.0 分（一位小数；课程模板是 1–5，刻度业主定），都是分越高越好。scored: true 的三项相加是总分（满分 30），按它排名；
                     # resources 照打、写依据，scored: false：单列参考，不计入总分、不降档，低于 5.0 只标"资源不够"（业主规则 2026-12-21；课程模板四项等权相加，growth-strategy/29 只说可按约束调权重）
   relevance:  {zh: 相关度,   scored: true,  cite: 'growth-strategy/27 "the more evidence there is, the higher we score it."'}
   compete:    {zh: 竞争能力, scored: true,  cite: 'growth-strategy/27 "for bigger channels with high competition, we tend to score it as a lot lower"'}
@@ -13,21 +13,32 @@ attributes:         # 不计分，只用来分表和做组合检查
   term: {values: [short, mid, long], cite: 'growth-strategy/29 "You need both."'}
   maturity: {values: [emerging, mature], cite: 'growth-strategy/24 "mix up the emerging and the mature"'}
 
-gate:               # 打分前先过门槛。pass：打分排序；wait：条件还没到，进待测清单并写明触发条件；fail：不做
+exclude:            # 2026-12-24 按课程改：不设打分前门槛（课程 27 的 "hurdle race" 就是四个因子本身）。先打分排名，入围后算获客成本（F09），
+                    # "成本太高或受众太小"才剔除，剔除的写什么情况下再看（trigger）。只用于增长渠道（算账只用于增长渠道，growth-strategy/28）
   general: 'growth-strategy/29 "Either the costs are too high or the audience is too small."'
-  wait: 'b2b-gtm-strategy-get-10m-arr/07 "Don''t discount channels forever"'
+  when: 'growth-strategy/29 "Once you’ve shortlisted a channel, estimate the potential cost of acquisition."'
+  revisit: 'b2b-gtm-strategy-get-10m-arr/07 "Don''t discount channels forever"'
+
+brand_eval:         # 2026-12-24 按课程改：品牌渠道另评，不打三项分、不算获客成本、不和增长渠道混排（growth-strategy/26 "a different prioritization framework"；
+                    # 27 "you're probably not scoring them in this sense"）。课程给的选法在品牌注意力课：买家每周在、说得出谁管（进得去）、不看规模，选一个主场
+  fit:    {zh: 买家每周在, values: [是, 否, 不清楚], cite: 'build-brand-mental-availability-zero-click-behavior/08 "pick where your ICP shows up weekly"（页面）'}
+  access: {zh: 进得去,     values: [是, 否, 不清楚], cite: 'build-brand-mental-availability-zero-click-behavior/08 "and you can name the owner."（页面）'}
+  size: 'build-brand-mental-availability-zero-click-behavior/02 "Rule: ignore audience size. Choose fit and access."（页面）'
+  primary: 'build-brand-mental-availability-zero-click-behavior/08 "Pick a primary habitat and two"（页面）'
 
 portfolio:          # 组合规则
   acquisition_channels_max: 4     # growth-strategy/27 "about three to four on the acquisition side eventually"
   testing_at_once_max: 2          # growth-strategy/27 "strategically test one or two channels, then per quarter"
-  next_bets_max: 2                # b2b-gtm-strategy-get-10m-arr/07 "list one or two new bets to test before the next review"
+  next_bets_max: 2                # 下季候选（增长表）：下季也只测一两个，所以最多 2 个；这一档是便于阅读的分组，课程没讲：Claude 规则（待找课）
+  brand_now_max: 1                # 品牌表选一个主场：build-brand-mental-availability-zero-click-behavior/08 "Pick a primary habitat and two"（页面）
+  brand_next_max: 1                # 品牌表下季候选 1 个：课程没讲：Claude 规则（待找课）
   cites:
     - 'growth-strategy/27 "about three to four on the acquisition side eventually"'
     - 'growth-strategy/27 "new channel in, old channel out where possible"'
     - 'growth-strategy/29 "Don''t test too many channels at once."'
     - 'b2b-gtm-strategy-get-10m-arr/07 "list one or two new bets to test before the next review"'
 
-verdicts:           # 课程只有两类状态："测试中"和"常规渠道"（growth-strategy/28），外加按分数排序（27）。落到表上分四档（课程没讲：Claude 规则（待找课）），2026-12-15 加第五档"传统渠道参考"（业主规则）；不假定任何渠道已定（业主 2026-12-11）；值是英文方案里的写法
+verdicts:           # 课程只有两类状态："测试中"和"常规渠道"（growth-strategy/28），外加按分数排序（27）。本季测试 = 课程的"测试中"；不做 = 入围后算账"成本太高或受众太小"（增长），或买家不在那里（品牌）；待测清单 = 其余按分排队；下季候选是便于阅读的分组（课程没讲：Claude 规则（待找课））；"传统渠道参考"是业主规则（2026-12-15）；不假定任何渠道已定（业主 2026-12-11）；值是英文方案里的写法
   本季测试: Test this quarter
   下季候选: Next quarter
   待测清单: Backlog
@@ -55,8 +66,10 @@ brand_plan:         # 品牌表的本季测试、下季候选用这一份，不�
     - 'brand-strategy/04 "before we do an effort in a specific channel versus after"'
 
 # 候选清单：growth-strategy/24 要求先列全再收窄；下面都是课程举过、或有专门课的渠道。共 40 个（30 个通用，10 个带 models 只在对应象限评）。
-# signals 是各渠道课程给的取证点，gate 是该渠道课程给的门槛，null 表示没有门槛。
-# digital: false = 传统（线下）渠道（不写 = true）：照常过门槛、打分、排名，结论一律"传统渠道参考"（门槛 fail 仍是"不做"），
+# signals 是各渠道课程给的取证点；gate 是该渠道"什么情况下做、什么情况下不做"的条件（2026-12-24 起不再是打分前门槛：增长渠道打相关度、潜在触达时看它，
+#   入围后算账判"受众太小"时也看它；品牌渠道判"买家每周在、进得去"时看它），null 表示没有条件。字段名不改，免得旧产出对不上。
+# role：课程 growth-strategy/26 列了的按课程（社媒、PR、SEO、社区、邮件订阅和通讯、合作、达人、电视、广播算品牌）；课程没列的渠道归哪类是 Claude 规则（待找课：brand vs performance channel classification）。
+# digital: false = 传统（线下）渠道（不写 = true）：照常评（增长的打分、品牌的另评），结论一律"传统渠道参考"（剔除或买家不在仍是"不做"），
 #   不进本季测试、下季候选、待测清单（课程没讲：业主规则（2026-12-15，只推荐数字渠道））。
 channels:
   seo:
@@ -99,7 +112,7 @@ channels:
     name: LinkedIn
     en: LinkedIn
     group: 社媒
-    role: growth
+    role: brand   # 2026-12-24 按课程改：社媒归品牌（growth-strategy/26 列品牌渠道 "social media, PR, SEO, community, e-mail, newsletter"）
     term: mid
     maturity: mature
     signals: B2B；能按职位筛到客户；有人愿意署名出镜
@@ -111,7 +124,7 @@ channels:
     name: Facebook 群
     en: Facebook groups
     group: 社媒
-    role: growth
+    role: brand   # 2026-12-24 按课程改：社区归品牌（growth-strategy/26 列品牌渠道 "social media, PR, SEO, community, e-mail, newsletter"）
     term: short
     maturity: mature
     signals: 买家所在的群有多少、多活跃（成员数、近 30 天帖子）；群规许不许服务商发言；帖子里真实提问占多少；能不能一小时内回应；读群和回帖要业主登录加群
@@ -369,7 +382,7 @@ channels:
     name: 微信（公众号、视频号、社群）
     en: WeChat
     group: 中文渠道
-    role: growth
+    role: brand   # 2026-12-24 按课程改：社媒和社群归品牌（growth-strategy/26 列品牌渠道 "social media, PR, SEO, community, e-mail, newsletter"）
     term: mid
     maturity: mature
     signals: 目标买家里有没有说中文的群体；有没有华人商会、行业微信群；同行有没有用公众号或社群获客；进群和发内容都要业主本人；ToB 服务属"深度服务型"私域，看咨询转化和转介绍（免费材料 woshipm）；企业微信客户群最多 500 人、群发每天最多 1 条（平台官方说法：企业微信帮助中心）
@@ -475,7 +488,7 @@ channels:
     name: 直邮和传单
     en: Direct mail and flyers
     group: 线下
-    role: growth
+    role: growth   # 直邮和传单课程没列；它是直接要回应、能用专属电话或优惠码追踪的，和课程说不算品牌的 "sales emails" 同类，归增长，课程没讲：Claude 规则（待找课：direct mail response rate local business）
     term: short
     maturity: mature
     models: [CL, CE]   # B2B 给重点客户寄东西归 abm
@@ -492,7 +505,7 @@ channels:
     name: 报纸、杂志和社区刊物
     en: Newspapers, magazines and community print
     group: 线下
-    role: growth
+    role: brand   # 2026-12-24 改：课程没列报纸杂志，按它列的 "TV, radio" 同类（大众媒体、管认知）归品牌，课程没讲：Claude 规则（待找课：newspaper advertising brand awareness）
     term: short
     maturity: mature
     models: [CL, CE]   # B2B 的行业刊物广告归 trade_shows
