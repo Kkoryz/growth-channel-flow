@@ -8,13 +8,13 @@
 
 | 目录 | 是什么 |
 |---|---|
-| `skills/growth-intake/` | 第 1 步：行业 → 买家类型、变体、画像 |
-| `skills/growth-hangouts/` | 第 2 步：画像 → 买家去处地图（两模型假设 + 全网原话印证） |
-| `skills/growth-feasibility/` | 第 3、4、5、7 步：候选渠道、分品牌和增长、打分、算账、组合 |
-| `skills/growth-channel-ops/` | 第 6 步：单渠道方案和测试卡 |
-| `skills/growth-chain/` | 链条总调度；行业输入模式下建最小档 `businesses/<行业>/` |
+| `.claude/skills/growth-intake/` | 第 1 步：行业 → 买家类型、变体、画像 |
+| `.claude/skills/growth-hangouts/` | 第 2 步：画像 → 买家去处地图（两模型假设 + 全网原话印证） |
+| `.claude/skills/growth-feasibility/` | 第 3、4、5、7 步：候选渠道、分品牌和增长、打分、算账、组合 |
+| `.claude/skills/growth-channel-ops/` | 第 6 步：单渠道方案和测试卡 |
+| `.claude/skills/growth-chain/` | 链条总调度；行业输入模式下建最小档 `businesses/<行业>/` |
 | `tools/step_check.py`、`tools/quote_check.py` | 检查每个步骤都有课程原话或写明"课程没讲"，并逐字核对引语 |
-| `examples/` | 酒店管理试跑产出（第 1–5 步）和效果页 |
+| `examples/` | 酒店管理试跑产出（第 1–5 步：intake、hangouts、businesses/ind-hotel-management）、另外 3 个行业的第 1 步、第 1 步报告 step1_hotel_bcg_1224.pdf |
 
 ## 怎么跑
 
@@ -39,7 +39,7 @@
 
 - skill：`growth-intake`
 - 输入：行业名
-- 输出：`intake/<行业>.md`：2–5 类买家、细分属性、变体表、每类 1–3 个完整画像
+- 输出：`intake/<行业>.md`：2–5 类买家、细分属性、变体表、每类 1–2 个完整画像、全行业 1 个主攻（先痛初筛、再 RAGE 排序）
 
 | 小步 | 做什么 | 课程依据（课程目录/讲号） |
 |---|---|---|
@@ -79,7 +79,7 @@
 
 - skill：`growth-feasibility`
 - 输入：候选渠道
-- 输出：`channel_feasibility.csv`：门槛、三项 /30 排名、资源参考和"资源不够"
+- 输出：`channel_feasibility.csv`：增长渠道三项 /30 排名、资源参考和"资源不够"；品牌渠道买家在不在、进不进得去和主场
 
 | 小步 | 做什么 | 课程依据（课程目录/讲号） |
 |---|---|---|
