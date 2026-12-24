@@ -14,7 +14,7 @@ intake.md 要有：
     models.yaml persona_fields 每项一行，另加两行判定问题（questions.who.ask、questions.conversion.ask），
     who 的内容以"企业"或"个人"开头，conversion 的内容以"线索"或"在线成交"开头。依据不能空。
   - 一对标记 <!-- channels:start --> / <!-- channels:end -->：--write 生成中间的渠道取向表。
-检查（不过退出码 1；created 早于 2026-12-23 的旧文件缺新加 7 项只提示）：画像项齐全、依据不空、替代方案含"自己做""什么都不做"、两问答案合法；行业推演模式要有 ## 变体 表（触发、频繁、强烈、选为画像四列，选为画像"是"的行数 = 画像数）；business_model 等于各画像象限；渠道取向表和生成的一致。
+检查（不过退出码 1；created 早于 2026-12-23 的旧文件缺新加 7 项只提示）：画像项齐全、依据不空、替代方案含"自己做""什么都不做"、两问答案合法；行业推演模式要有 ## 变体 表（触发、频繁、强烈、人群大小、选为画像五列，选为画像"是"的行数 = 画像数；created 在 2026-12-24 及以后的，频繁、强烈要是 1.0–10.0 一位小数）；business_model 等于各画像象限；渠道取向表和生成的一致。
 """
 import re
 import sys
@@ -48,6 +48,8 @@ def personas(text):
 NEW_FIELDS = ("要办的事", "需求层受众", "认知阶段", "谁拍板", "替代方案", "转化分量", "去处种子")   # 2026-12-23 加的项
 NEW_FROM = "2026-12-23"   # 之前建的 intake.md 缺新项只提示、不判失败（向后兼容，重跑时补）
 VAR_COLS = ("触发", "频繁", "强烈", "选为画像")   # N00b 变体表必须有的列
+SCORE_FROM = "2026-12-24"   # 之后：频繁、强烈是 1.0–10.0 一位小数，要有"人群大小"列（之前的文件只提示）
+SCORE = re.compile(r"^(10\.0|[1-9]\.\d)\b")
 
 
 def variants(text):
@@ -141,6 +143,22 @@ def check(path, write=False):
                     for typ, xs in per.items():
                         if not 1 <= sum(xs) <= 3:
                             bad.append(f"## 变体 买家类型 {typ} 选为画像的有 {sum(xs)} 行，要 1–3 行")
+                cols = [next((i for i, h in enumerate(head) if c in h), None) for c in ("频繁", "强烈", "人群大小")]
+                old = fm(text, "created")[:10] < SCORE_FROM
+                msgs = []
+                if cols[2] is None:
+                    msgs.append('## 变体 缺"人群大小"列（SKILL.md N00b ③）')
+                for r in vr:
+                    for i, c in zip(cols[:2], ("频繁", "强烈")):
+                        if i is not None and len(r) > i and not SCORE.match(r[i]):
+                            msgs.append(f"## 变体 {r[1][:12] if len(r) > 1 else ''} 的{c}要写 1.0–10.0 一位小数，现在是 {r[i][:10]}")
+                    if cols[2] is not None and len(r) > cols[2] and not r[cols[2]].strip():
+                        msgs.append(f"## 变体 {r[1][:12] if len(r) > 1 else ''} 的人群大小没写")
+                for x in msgs[:6]:
+                    if old:
+                        print(f"  提示：{x}（{SCORE_FROM} 前建的文件，重跑时补）")
+                    else:
+                        bad.append(x)
         if not legacy and not re.search(r"^## 细分属性\s*$", text, re.M):
             bad.append("行业推演模式要有 ## 细分属性（12 个属性的文字列表，SKILL.md N00b ①）")
     dec = re.findall(r"\b(BL|BE|CL|CE)\b", fm(text, "business_model"))
@@ -180,12 +198,16 @@ def selftest():
         assert "替代方案要含" in check(f)[0][0]
         f.write_text(doc.replace("persona_source: 资料拼", "persona_source: 行业推演"), encoding="utf-8")
         assert "## 变体" in check(f)[0][0]
-        vt = ("## 变体\n\n| 买家类型 | 变体 | 触发（一句） | 频繁 | 强烈 | 选为画像 |\n|---|---|---|---|---|---|\n"
-              + "".join(f"| t | v{i} | x | 高 | 高 | {s} |\n" for i, s in enumerate(["是", "是", "是", "否：频繁低"])))
+        vt = ("## 变体\n\n| 买家类型 | 变体 | 触发（一句） | 频繁 | 强烈 | 人群大小（参考） | 选为画像 |\n|---|---|---|---|---|---|---|\n"
+              + "".join(f"| t | v{i} | x | 6.5 | 8.0 | 约 300 家 | {s} |\n" for i, s in enumerate(["是", "是", "是", "否：频繁低"])))
         f.write_text(doc.replace("persona_source: 资料拼", "persona_source: 行业推演").replace("\n## 画像\n", "\n" + vt + "\n## 画像\n", 1), encoding="utf-8")
         assert check(f, write=True)[0] == [], check(f)
         f.write_text(doc.replace("persona_source: 资料拼", "persona_source: 行业推演").replace("\n## 画像\n", "\n" + vt.replace("否：频繁低", "是") + "\n## 画像\n", 1), encoding="utf-8")
         assert "要相等" in check(f)[0][0]
+        f.write_text(doc.replace("persona_source: 资料拼", "created: 2026-12-24\npersona_source: 行业推演").replace("\n## 画像\n", "\n" + vt.replace("| 8.0 |", "| 高 |", 1) + "\n## 画像\n", 1), encoding="utf-8")
+        assert any("1.0–10.0" in x for x in check(f, write=True)[0]), check(f)
+        f.write_text(doc.replace("persona_source: 资料拼", "created: 2026-12-24\npersona_source: 行业推演").replace("\n## 画像\n", "\n" + vt.replace(" 人群大小（参考） |", " 规模 |") + "\n## 画像\n", 1), encoding="utf-8")
+        assert any("人群大小" in x for x in check(f, write=True)[0]), check(f)
     print("selftest ok")
 
 
